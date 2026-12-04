@@ -566,8 +566,21 @@
   .case-breakdown-links a { color: #f090a0; text-underline-offset: 0.2em; }
   .case-breakdown a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   .case-breakdown .case-breakdown-poster:focus-visible { outline-offset: -3px; }
-  .case-card.reverse .case-info { order: 2; }
-  .case-card.reverse .case-media-side { order: 1; }
+  .case-summary { gap: clamp(1.25rem, 4vw, 3rem); }
+  .case-summary .case-desc { margin-bottom: 0.75rem; }
+  .case-summary .case-preview-card { padding: 0; justify-self: center; }
+  .case-summary .case-preview-card.vertical { width: min(100%, 230px); }
+  .case-extra-video {
+    border: 0;
+    background: none;
+    color: #f090a0;
+    padding: 0.5rem 0;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-align: left;
+    cursor: pointer;
+  }
   .case-badge-row {
     display: flex;
     flex-wrap: wrap;
@@ -613,72 +626,6 @@
     font-weight: 300;
     line-height: 1.65;
     margin-bottom: 1.5rem;
-  }
-  .case-highlights {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
-  }
-  .case-highlights li {
-    display: block;
-    position: relative;
-    padding-left: 1.4rem;
-    font-size: 0.88rem;
-    color: #D1D5DB;
-    font-weight: 300;
-    line-height: 1.6;
-  }
-  .case-highlights li strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-  .case-highlights li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.7em;
-    width: 12px;
-    height: 1px;
-    background: var(--accent);
-  }
-  .case-action-btns {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .case-play-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: rgba(139,31,48,0.15);
-    border: 1px solid var(--accent);
-    color: var(--text);
-    padding: 0.75rem 1.6rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .case-play-btn:hover {
-    background: var(--accent);
-    color: #fff;
-    transform: translateY(-2px);
-  }
-  .case-media-side {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.2rem;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-  }
-  .case-media-side.full-width {
-    grid-template-columns: 1fr;
   }
   .case-preview-card {
     position: relative;
@@ -748,51 +695,27 @@
     transform: scale(1.08);
   }
 
-  /* APPROACH */
-  .approach-grid {
-    max-width: var(--container);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-    align-items: stretch;
+  .compact-details {
+    color: #d1d5db;
+    font-size: 0.9rem;
   }
-  .approach-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 2.4rem 1.8rem;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  .compact-details summary {
+    color: var(--text);
+    cursor: pointer;
+    min-height: 44px;
+    padding-block: 0.6rem;
   }
-  .approach-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-hover);
-    box-shadow: 0 16px 36px -16px rgba(0,0,0,0.6);
+  .compact-details summary::marker { color: #f090a0; }
+  .compact-details > p { margin-bottom: 0.6rem; }
+  .approach-details ul { padding-inline-start: 1.3rem; }
+  .compact-details summary:focus-visible,
+  .gallery-item:focus-visible,
+  .case-preview-card:focus-visible,
+  .case-extra-video:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
   }
-  .approach-num {
-    font-family: var(--font-heading);
-    font-size: 2.8rem;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 0.8rem;
-  }
-  .approach-card h3 {
-    font-family: var(--font-heading);
-    font-size: 1.55rem;
-    letter-spacing: 0.03em;
-    margin-bottom: 0.8rem;
-    text-transform: uppercase;
-    line-height: 1.15;
-  }
-  .approach-card p {
-    font-size: 0.88rem;
-    color: var(--muted);
-    font-weight: 300;
-    line-height: 1.6;
-  }
+  #approach, #cyberzone, section[id] { scroll-margin-top: 70px; }
 
   /* GALLERY */
   .gallery-filters {
@@ -828,9 +751,20 @@
     gap: 1.5rem;
   }
   .gallery-item {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    align-self: start;
     cursor: pointer;
     transition: transform 0.25s;
   }
+  .gallery-item-wide { grid-column: span 2; }
+  .gallery-thumb, .gallery-info, .gallery-info > span { display: block; }
   .gallery-item:hover { transform: translateY(-4px); }
   .gallery-thumb {
     width: 100%;
@@ -1056,19 +990,12 @@
     border-color: var(--border);
     color: var(--muted);
   }
-  .plan-divider {
-    height: 1px;
-    background: var(--border);
-    margin-bottom: 1.6rem;
-  }
+  .plan-details { margin-bottom: 0.85rem; }
   .plan-features {
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    flex: 1;
-    margin-bottom: 2.6rem;
-    padding-bottom: 0.4rem;
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.3rem 0 0.7rem;
   }
   .plan-features li {
     display: block;
@@ -1112,15 +1039,9 @@
   .plan-cta.accent:hover { background: var(--accent2); border-color: var(--accent2); }
   .pricing-note {
     max-width: var(--container);
-    margin: 2rem auto 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
+    margin: 1.2rem auto 0;
   }
-  .pricing-note-item { display: flex; align-items: flex-start; gap: 0.6rem; }
-  .pricing-note-mark { color: var(--accent); font-size: 1rem; flex-shrink: 0; line-height: 1.4; }
-  .pricing-note-item p { font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
-  .pricing-note-item p strong { color: var(--text); font-weight: 500; }
+  .pricing-note p { color: #d1d5db; }
 
   /* CONTACT */
   .contact-info {
@@ -1246,16 +1167,15 @@
     .about-grid { grid-template-columns: 1fr; gap: 3rem; }
     .about-photo { max-width: 360px; margin: 0 auto; }
     .about-text h2 { text-align: center; }
-    .case-card, .case-card.reverse { grid-template-columns: 1fr; gap: 2.4rem; padding: 2.2rem; }
+    .case-card { grid-template-columns: 1fr; gap: 1rem; padding: 2.2rem; }
     .case-card.case-breakdown {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "info" "video" "moments";
       gap: 1rem;
     }
     .case-breakdown-video { width: min(100%, 216px); }
-    .case-card.reverse .case-info { order: 1; }
-    .case-card.reverse .case-media-side { order: 2; }
-    .approach-grid { grid-template-columns: repeat(2, 1fr); }
+    .case-summary .case-preview-card.vertical { width: min(100%, 210px); }
+    .case-summary .case-preview-card.horizontal { max-width: 600px; }
     .pricing-grid { grid-template-columns: 1fr; gap: 2rem; }
     .contact-links { grid-template-columns: 1fr; }
   }
@@ -1273,66 +1193,76 @@
       overflow: hidden;
       transition: max-height 0.35s ease;
     }
-    .nav-links.open { max-height: 420px; }
+    .nav-links { visibility: hidden; }
+    .nav-links.open { max-height: min(420px, 80vh); overflow-y: auto; visibility: visible; }
     .nav-links li { width: 100%; }
     .nav-links a { display: block; padding: 1.15rem 6vw; border-top: 1px solid var(--border); }
   }
 
+  @media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.7rem; }
+    .gallery-item-wide { grid-column: auto; }
+    .gallery-thumb.vertical { aspect-ratio: 4 / 5; }
+    .gallery-info { padding-top: 0.5rem; }
+    .gallery-info-level { color: #f090a0; font-size: 0.67rem; letter-spacing: 0.04em; }
+    .gallery-info-title { font-size: 0.86rem; line-height: 1.35; }
+    .gallery-info-client { font-size: 0.75rem; line-height: 1.4; }
+    .gallery-more { margin-top: 1.4rem; }
+    .filter-btn { min-height: 44px; padding: 0.35rem 0.65rem; letter-spacing: 0.03em; }
+  }
+
   @media (max-width: 600px) {
-    section { padding: 4rem 5vw; }
-    h1 { font-size: clamp(2.8rem, 12vw, 4.4rem); line-height: 1.06; }
+    section { padding: 2.75rem 5vw; }
+    #hero { min-height: 0; padding: 6rem 5vw 2.6rem; }
+    h1 { font-size: clamp(2.8rem, 12vw, 4.4rem); line-height: 1.06; margin-bottom: 1.15rem; }
     h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
-    .section-intro { font-size: 0.92rem; margin-bottom: 2.4rem; }
-    .hero-sub { font-size: 1rem; margin-bottom: 2rem; }
+    .section-intro { font-size: 0.92rem; margin-bottom: 1.45rem; }
+    .hero-sub { font-size: 1rem; margin-bottom: 1.35rem; }
     .hero-actions { flex-direction: column; max-width: 20rem; margin-inline: auto; }
-    .hero-cta { padding-inline: 1rem; }
+    .hero-cta { padding: 0.75rem 1rem; }
     .hero-chips { padding: 0.35rem 0.9rem; gap: 0.5rem; }
-    .about-photo { max-width: 280px; }
-    .about-stats { gap: 0.6rem; }
-    .stat-num { font-size: 2rem; }
+    .marquee-section { display: none; }
 
-    /* Fix case-card on mobile */
-    .case-card, .case-card.reverse {
-      padding: 1.5rem 1.1rem;
-      border-radius: 8px;
-      gap: 1.5rem;
-    }
+    .cases-grid { gap: 1rem; }
+    .case-card { padding: 1.1rem 0.85rem; }
     .case-title { font-size: clamp(1.6rem, 7vw, 2.1rem); }
-    .case-desc { font-size: 0.88rem; line-height: 1.6; }
-    .case-badge-row { gap: 0.4rem; margin-bottom: 0.9rem; }
-    .case-badge { font-size: 0.66rem; padding: 0.28rem 0.65rem; }
-    .case-highlights { gap: 0.7rem; margin-bottom: 1.5rem; }
-    .case-highlights li { font-size: 0.85rem; padding-left: 1.2rem; line-height: 1.5; }
-    .case-highlights li::before { width: 9px; }
-    .case-play-btn {
-      width: 100%;
-      justify-content: center;
-      padding: 0.85rem 1rem;
-      font-size: 0.78rem;
-    }
-    .case-media-side { grid-template-columns: 1fr; gap: 1rem; }
-    .case-preview-card.vertical { max-width: 260px; margin: 0 auto; }
+    .case-client-lead { margin-bottom: 0.55rem; }
+    .case-desc { font-size: 0.9rem; line-height: 1.55; }
+    .case-badge-row { margin-bottom: 0.6rem; }
+    .case-breakdown-video { width: min(100%, 196px); }
+    .case-summary .case-preview-card.vertical { width: min(100%, 162px); }
 
-    /* Fix approach on mobile */
-    .approach-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .approach-card { padding: 1.6rem 1.3rem; }
-    .approach-num { font-size: 2.2rem; }
-    .approach-card h3 { font-size: 1.35rem; }
-    .approach-card p { font-size: 0.85rem; }
+    .about-grid { gap: 0.9rem; }
+    .about-photo { max-width: 112px; }
+    .about-text > p { margin-bottom: 0.7rem; }
+    .about-text .section-label { display: none; }
+    .about-text h2 { margin-bottom: 0.75rem; }
+    .about-stats { gap: 0.45rem; margin-top: 0.9rem; }
+    .stat-item { padding: 0.65rem 0.25rem; }
+    .stat-num { font-size: 1.8rem; }
+    .stat-label { letter-spacing: 0.04em; }
 
-    /* Fix gallery on mobile */
-    .gallery-grid { grid-template-columns: 1fr !important; gap: 1.2rem; }
-    .gallery-item { max-width: 320px; margin: 0 auto; width: 100%; }
-    .gallery-item[style*="grid-column"] { grid-column: span 1 !important; }
+    .pricing-toggle-wrap { margin-bottom: 1.2rem; }
+    .pricing-toggle { width: 100%; }
+    .pricing-toggle-btn { flex: 1; justify-content: center; min-height: 44px; padding: 0.45rem; font-size: 0.8rem; }
+    .toggle-badge { display: none; }
+    .pricing-grid { gap: 1.15rem; }
+    .pricing-card { padding: 1rem; }
+    .plan-price-block { margin: 0.7rem 0 0.45rem; }
+    .plan-old-price { font-size: 1rem; }
+    .plan-price { font-size: 1.85rem; }
+    .plan-total-pill { margin-bottom: 0.25rem; }
+    .plan-details { margin-bottom: 0.4rem; }
+    .plan-cta { padding: 0.7rem; }
 
-    /* Fix pricing on mobile */
-    .pricing-toggle { width: 100%; justify-content: space-between; }
-    .pricing-toggle-btn { flex: 1; justify-content: center; padding: 0.6rem 0.8rem; font-size: 0.76rem; }
-    .pricing-card { padding: 1.8rem 1.3rem; }
-    .plan-price { font-size: 2.1rem; }
-
-    /* Fix footer on mobile */
+    .contact-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+    .contact-link { padding: 0.7rem 0.25rem; gap: 0.35rem; font-size: 0.81rem; }
+    .contact-link-icon { width: 34px; height: 34px; }
     .footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track, .hero-status-dot { animation: none; }
   }
 
   @media (hover: none) and (pointer: coarse) {
@@ -1357,7 +1287,7 @@
 <nav>
   <div class="nav-inner">
     <a href="#hero" class="nav-logo">KIRUXA</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="siteNavLinks">
       <li><a href="#about">Обо мне</a></li>
       <li><a href="#cases">Кейсы</a></li>
       <li><a href="#approach">Подход</a></li>
@@ -1365,7 +1295,7 @@
       <li><a href="#pricing">Тарифы</a></li>
       <li><a href="#contact">Контакты</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Открыть меню">
+    <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-controls="siteNavLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1390,10 +1320,7 @@
     <p class="hero-sub">Удержание внимания, динамика и хуки для экспертов и брендов. Превращаю просмотры в подписчиков и заявки.</p>
     <div class="hero-actions">
       <a href="#gallery" class="hero-cta">Смотреть работы</a>
-      <a href="#pricing" class="hero-cta hero-cta-secondary">
-        Посмотреть форматы работы
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-      </a>
+      <a href="https://t.me/Kiruxa_ae" class="hero-cta hero-cta-secondary" target="_blank" rel="noopener">Обсудить проект</a>
     </div>
   </div>
 </section>
@@ -1420,9 +1347,8 @@
 
 <!-- CASES -->
 <section id="cases">
-  <p class="section-label">Флагманские проекты</p>
-  <h2>Кейсы с реальным результатом</h2>
-  <p class="section-intro">Не просто нарезка по ТЗ, а продюсирование: от вирусных идей и режиссуры съёмки до удержания миллионной аудитории.</p>
+  <h2>Избранные кейсы</h2>
+  <p class="section-intro">Сценарий, съёмка и монтаж на примере трёх проектов.</p>
 
   <div class="cases-grid">
 
@@ -1474,95 +1400,49 @@
       </div>
     </article>
 
-    <!-- БЛОГЕРЫ-МИЛЛИОННИКИ -->
-    <div class="case-card">
+    <article class="case-card case-summary">
       <div class="case-info">
-        <div class="case-badge-row">
-          <span class="case-badge highlight">2M+ Аудитория</span>
-          <span class="case-badge">Миллионные охваты</span>
-          <span class="case-badge">Тренды &amp; Алгоритмы</span>
-        </div>
-        <h3 class="case-title">Контент для блогеров-миллионников</h3>
-        <p class="case-client-lead">Василиса Кедрова (2M+ подписчиков) &amp; Алексей Guvmen (2.5М+ подписчиков)</p>
-        <p class="case-desc">Монтаж динамичного короткого контента и промо-тизеров для авторов с миллионной аудиторией. В таких проектах цена ошибки — потеря зрителя за 1 секунду. Задача: мгновенно зацепить хуком, вычистить смысловые паузы и удержать зрителя авторским саунд-дизайном до финального кадра.</p>
-        <ul class="case-highlights">
-          <li><strong>Удержание:</strong> подбор динамики под определённый тип ролика</li>
-          <li><strong>Звуковая режиссура:</strong> индивидуальный подбор звуков и музыки</li>
-          <li><strong>Вирусный визуал:</strong> простой, но качественный видеомонтаж</li>
-        </ul>
-        <div class="case-action-btns">
-          <button class="case-play-btn" onclick="openModal('https://www.youtube.com/embed/7FqWDmHaOx4', 'vertical')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            Смотреть ролик (Василиса Кедрова)
-          </button>
-        </div>
+        <h3 class="case-title">Reels и тизеры для блогеров</h3>
+        <p class="case-client-lead">Василиса Кедрова и Алексей Guvmen</p>
+        <p class="case-desc">Смонтировал короткие ролики для авторов с аудиторией от 2 млн подписчиков. Подобрал ритм, музыку и звуковые акценты под каждый формат.</p>
+        <details class="compact-details case-extra">
+          <summary>О проекте</summary>
+          <p>В Reels Василисы убрал смысловые паузы и собрал динамику вокруг хука. Для Алексея сделал горизонтальный промо-тизер.</p>
+          <button type="button" class="case-extra-video" onclick="openModal('https://www.youtube.com/embed/0_jiiW8jitY', 'horizontal')">Смотреть тизер Алексея</button>
+        </details>
       </div>
-      <div class="case-media-side">
-        <div class="case-preview-card vertical" onclick="openModal('https://www.youtube.com/embed/7FqWDmHaOx4', 'vertical')">
-          <img src="https://i.imgur.com/z0WC0kf.png" alt="Василиса Кедрова Reels">
-          <div class="case-preview-overlay">
-            <div class="gallery-play">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            </div>
-            <span class="case-preview-label">Reels · vasyalisaofficial</span>
-          </div>
-        </div>
-        <div class="case-preview-card vertical" onclick="openModal('https://www.youtube.com/embed/0_jiiW8jitY', 'horizontal')">
-          <img src="https://i.imgur.com/26Zskvz.jpeg" alt="Алексей Guvmen Тизер">
-          <div class="case-preview-overlay">
-            <div class="gallery-play">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            </div>
-            <span class="case-preview-label">Тизер · Алексей Guvmen</span>
-          </div>
-        </div>
-      </div>
-    </div>
+      <button type="button" class="case-preview-card vertical" onclick="openModal('https://www.youtube.com/embed/7FqWDmHaOx4', 'vertical')">
+        <img src="https://i.imgur.com/z0WC0kf.png" alt="" loading="lazy" decoding="async">
+        <span class="case-preview-overlay">
+          <span class="gallery-play" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </span>
+          <span class="case-preview-label">Смотреть Reels Василисы</span>
+        </span>
+      </button>
+    </article>
 
-    <!-- КЕЙС 3: ППКУ КАДЕТСКОЕ УЧИЛИЩЕ -->
-    <div class="case-card">
+    <article class="case-card case-summary">
       <div class="case-info">
-        <div class="case-badge-row">
-          <span class="case-badge highlight">Full-Cycle Продакшн</span>
-          <span class="case-badge">Идея · Съёмка · Монтаж</span>
-          <span class="case-badge">Всероссийский конкурс</span>
-        </div>
-        <h3 class="case-title">ППКУ им. Героя России Ф. Кузьмина — Видеовизитка команды и её участников</h3>
-        <p class="case-client-lead">Пермское Президентское Кадетское Училище</p>
-        <p class="case-desc">Масштабный проект, созданный от первого до последнего кадра лично мной: идея, раскадровка, режиссура всего съёмочного процесса на полигонах и в корпусах училища, работа со светом и звуком на площадке. Финальный монтаж со сложной 3D/моушн-графикой и звуковой партитурой. Проект заявлен на победу во всероссийском конкурсе.</p>
-        <ul class="case-highlights">
-          <li><strong>Полный цикл в одних руках:</strong> идея &rarr; режиссура съёмки &rarr; кинематографичный монтаж</li>
-          <li><strong>Сложный пост-продакшн:</strong> глубокий саунд-дизайн, цветокоррекция и спецэффекты</li>
-          <li><strong>Масштаб:</strong> презентация учебного заведения на федеральном уровне</li>
-        </ul>
-        <div class="case-action-btns">
-          <button class="case-play-btn" onclick="openModal('https://www.youtube.com/embed/l4LlnvJoIA4', 'horizontal')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            Смотреть конкурсный фильм (Часть 1)
-          </button>
-        </div>
+        <h3 class="case-title">Видеовизитка команды ППКУ</h3>
+        <p class="case-client-lead">Пермское президентское кадетское училище</p>
+        <p class="case-desc">Снял и смонтировал конкурсную видеовизитку команды и участников. Вёл проект от идеи и раскадровки до графики и саунд-дизайна.</p>
+        <details class="compact-details case-extra">
+          <summary>О проекте</summary>
+          <p>Режиссировал съёмку на полигонах и в корпусах училища, работал со светом и звуком на площадке. На монтаже добавил цветокоррекцию, моушн-графику и спецэффекты.</p>
+          <button type="button" class="case-extra-video" onclick="openModal('https://www.youtube.com/embed/Xxyw_5ydXYw', 'horizontal')">Смотреть видеовизитку участника</button>
+        </details>
       </div>
-      <div class="case-media-side full-width">
-        <div class="case-preview-card horizontal" onclick="openModal('https://www.youtube.com/embed/l4LlnvJoIA4', 'horizontal')">
-          <img src="https://i.imgur.com/nKj8eBR.jpeg" alt="ППКУ фильм часть 1">
-          <div class="case-preview-overlay">
-            <div class="gallery-play">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            </div>
-            <span class="case-preview-label">Видеовизитка · Команда</span>
-          </div>
-        </div>
-        <div class="case-preview-card horizontal" onclick="openModal('https://www.youtube.com/embed/Xxyw_5ydXYw', 'horizontal')">
-          <img src="https://i.imgur.com/rmAdb8W.jpeg" alt="ППКУ фильм часть 2">
-          <div class="case-preview-overlay">
-            <div class="gallery-play">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            </div>
-            <span class="case-preview-label">Видеовизитка · Участник 1</span>
-          </div>
-        </div>
-      </div>
-    </div>
+      <button type="button" class="case-preview-card horizontal" onclick="openModal('https://www.youtube.com/embed/l4LlnvJoIA4', 'horizontal')">
+        <img src="https://i.imgur.com/nKj8eBR.jpeg" alt="" loading="lazy" decoding="async">
+        <span class="case-preview-overlay">
+          <span class="gallery-play" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </span>
+          <span class="case-preview-label">Смотреть видеовизитку команды</span>
+        </span>
+      </button>
+    </article>
 
   </div>
 </section>
@@ -1571,20 +1451,21 @@
 <section id="about">
   <div class="about-grid">
     <div class="about-photo">
-      <img src="photo.jpeg" alt="Кирилл — видеомонтажёр" onerror="this.style.display='none'">
+      <img src="photo.jpeg" alt="Кирилл, видеомонтажёр" loading="lazy" decoding="async">
     </div>
     <div class="about-text">
       <p class="section-label">Обо мне</p>
       <h2>Привет, я Кирилл</h2>
-      <p>Видеомонтажёр и специалист по удержанию внимания в вертикальном и YouTube-контенте</p>
-      <p>Работаю как видео-партнёр: анализирую ваш контент, помогаю выстроить индивидуальный стиль и подачу, делаю так, чтобы ролики досматривали до конца</p>
-      <p>Каждый проект для меня — это выстроенное управление вниманием, рост досмотров и системное развитие вашего бренда</p>
-      <div class="skills-row">
-        <span class="skill-tag">Premiere Pro</span>
-        <span class="skill-tag">After Effects</span>
-        <span class="skill-tag">Sound Design</span>
-        <span class="skill-tag">Режиссура съёмки</span>
-      </div>
+      <p>Монтирую вертикальные ролики и видео для YouTube. Могу подключиться ещё до съёмки: придумать хук и сценарий, подсказать по свету, ракурсу и подаче.</p>
+      <details class="compact-details approach-details" id="approach">
+        <summary>Как я работаю</summary>
+        <ul>
+          <li>Ищу сильную реплику или пишу хук для первых секунд.</li>
+          <li>Готовлю понятное ТЗ на съёмку.</li>
+          <li>Убираю паузы и выстраиваю ритм под смысл.</li>
+          <li>Подбираю звук, типографику и анимацию под ролик.</li>
+        </ul>
+      </details>
       <div class="about-stats">
         <div class="stat-item">
           <span class="stat-num" data-target="20"><span class="count">0</span><span class="stat-accent">+</span></span>
@@ -1592,7 +1473,7 @@
         </div>
         <div class="stat-item">
           <span class="stat-num" data-target="2"><span class="count">0</span><span class="stat-accent">M+</span></span>
-          <span class="stat-label">Аудитория</span>
+          <span class="stat-label">Аудитория авторов</span>
         </div>
         <div class="stat-item">
           <span class="stat-num" data-target="100"><span class="count">0</span><span class="stat-accent">%</span></span>
@@ -1603,45 +1484,15 @@
   </div>
 </section>
 
-<!-- APPROACH -->
-<section id="approach">
-  <p class="section-label">Процесс и подход</p>
-  <h2>Почему видео-партнёр, а не просто монтажёр</h2>
-  <p class="section-intro">Я снимаю с автора всю рутину продакшна: от докрутки сценария до удержания холодной аудитории</p>
-
-  <div class="approach-grid">
-    <div class="approach-card">
-      <span class="approach-num">01</span>
-      <h3>Хуки и первые 3 секунды</h3>
-      <p>Помогаю сделать хук цепляющим. Придумываю или беру из ролика хук так, чтобы пробить баннерную слепоту зрителя в ленте</p>
-    </div>
-    <div class="approach-card">
-      <span class="approach-num">02</span>
-      <h3>Сценарий и режиссура</h3>
-      <p>Подсказываю, как улучшить подачу, и даю понятные рекомендации по съёмке: ракурс, свет, динамика в кадре и интонации спикера</p>
-    </div>
-    <div class="approach-card">
-      <span class="approach-num">03</span>
-      <h3>Плотный смысловой монтаж</h3>
-      <p>Никаких затянутых пауз. Чистый ритм, где каждый кадр двигает мысль вперёд, удерживая внимание до финального призыва к действию</p>
-    </div>
-    <div class="approach-card">
-      <span class="approach-num">04</span>
-      <h3>Саунд-дизайн и Motion</h3>
-      <p>Объёмный звук, расставляющий акценты на важных смыслах, и стильная типографика с анимацией без дешёвого визуального шума</p>
-    </div>
-  </div>
-</section>
-
 <!-- GALLERY -->
 <section id="gallery">
   <p class="section-label">Все работы</p>
   <h2>Каталог проектов</h2>
   <div class="gallery-filters" id="galleryFilters">
-    <button class="filter-btn active" data-filter="all">Все</button>
-    <button class="filter-btn" data-filter="business">Бизнес &amp; Эксперты</button>
-    <button class="filter-btn" data-filter="viral">Вирусные Reels</button>
-    <button class="filter-btn" data-filter="promo">YouTube &amp; Промо</button>
+    <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Все</button>
+    <button class="filter-btn" type="button" data-filter="business" aria-pressed="false">Бизнес &amp; Эксперты</button>
+    <button class="filter-btn" type="button" data-filter="viral" aria-pressed="false">Вирусные Reels</button>
+    <button class="filter-btn" type="button" data-filter="promo" aria-pressed="false">YouTube &amp; Промо</button>
   </div>
   <div class="gallery-grid" id="galleryGrid"></div>
   <div style="text-align: center;">
@@ -1651,8 +1502,8 @@
 
 <!-- Modal -->
 <div class="modal-overlay" id="modalOverlay">
-  <div class="modal-inner">
-    <button class="modal-close" id="modalClose">✕ Закрыть</button>
+  <div class="modal-inner" role="dialog" aria-modal="true" aria-label="Просмотр видео">
+    <button type="button" class="modal-close" id="modalClose">✕ Закрыть</button>
     <div class="modal-video" id="modalVideo"></div>
   </div>
 </div>
@@ -1661,15 +1512,15 @@
 <section id="pricing">
   <p class="section-label">Тарифы и пакеты</p>
   <h2>Форматы сотрудничества</h2>
-  <p class="section-intro" style="margin-bottom: 2rem;">Выберите удобный формат работы: системный выпуск контента на месяц по сниженной ставке за ролик или разовый монтаж под конкретную задачу.</p>
+  <p class="section-intro">Разовый ролик или пакет из 16 роликов на месяц.</p>
 
   <div class="pricing-toggle-wrap">
-    <div class="pricing-toggle" role="tablist" aria-label="Формат оплаты">
-      <button type="button" class="pricing-toggle-btn active" data-billing="monthly" aria-selected="true">
+    <div class="pricing-toggle" role="group" aria-label="Формат оплаты">
+      <button type="button" class="pricing-toggle-btn active" data-billing="monthly" aria-pressed="true">
         Пакет на месяц
         <span class="toggle-badge">Выгода до 20%</span>
       </button>
-      <button type="button" class="pricing-toggle-btn" data-billing="single" aria-selected="false">
+      <button type="button" class="pricing-toggle-btn" data-billing="single" aria-pressed="false">
         Разовый заказ
       </button>
     </div>
@@ -1690,15 +1541,17 @@
         <p class="plan-price">от 1 250 <span>₽ / ролик</span></p>
       </div>
       <div class="plan-total-pill">Пакет 16 роликов · от 20 000 ₽ / мес</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>Чистка пауз, слов-паразитов и смысловых провисаний</li>
-        <li>Плотный ритм склеек под удержание внимания</li>
-        <li>Акцентные субтитры и фирменная типографика</li>
-        <li>Авторский саунд-дизайн и подбор фоновой музыки</li>
-        <li>Оформление в едином визуальном стиле проекта</li>
-      </ul>
-      <a href="#contact" class="plan-cta">Обсудить задачу</a>
+      <details class="compact-details plan-details">
+        <summary>Что входит</summary>
+        <ul class="plan-features">
+          <li>Чистка пауз, слов-паразитов и смысловых провисаний</li>
+          <li>Плотный ритм склеек под удержание внимания</li>
+          <li>Акцентные субтитры и фирменная типографика</li>
+          <li>Авторский саунд-дизайн и подбор фоновой музыки</li>
+          <li>Оформление в едином визуальном стиле проекта</li>
+</ul>
+      </details>
+      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta" target="_blank" rel="noopener" aria-label="Обсудить тариф «Монтаж под ключ» в Telegram">Обсудить в Telegram</a>
     </div>
 
     <div class="pricing-card featured"
@@ -1714,15 +1567,17 @@
         <p class="plan-price">от 2 250 <span>₽ / ролик</span></p>
       </div>
       <div class="plan-total-pill">Пакет 16 роликов · от 36 000 ₽ / мес</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>Всё из тарифа «Монтаж под ключ»</li>
-        <li>Разработка идеи и сценария с хуком первых 3 секунд</li>
-        <li>Понятное ТЗ: как выставить кадр, свет и подачу</li>
-        <li>Динамичная анимация и усиление смысловых акцентов</li>
-        <li>Адаптация под Reels, Shorts и TikTok</li>
-      </ul>
-      <a href="#contact" class="plan-cta accent">Выбрать формат</a>
+      <details class="compact-details plan-details">
+        <summary>Что входит</summary>
+        <ul class="plan-features">
+          <li>Всё из тарифа «Монтаж под ключ»</li>
+          <li>Разработка идеи и сценария с хуком первых 3 секунд</li>
+          <li>Понятное ТЗ: как выставить кадр, свет и подачу</li>
+          <li>Динамичная анимация и усиление смысловых акцентов</li>
+          <li>Адаптация под Reels, Shorts и TikTok</li>
+</ul>
+      </details>
+      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9%20%2B%20%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta accent" target="_blank" rel="noopener" aria-label="Обсудить тариф «Сценарий + Монтаж» в Telegram">Обсудить в Telegram</a>
     </div>
 
     <div class="pricing-card"
@@ -1738,33 +1593,26 @@
         <p class="plan-price">от 3 250 <span>₽ / ролик</span></p>
       </div>
       <div class="plan-total-pill">Пакет 16 роликов · от 52 000 ₽ / мес</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>Всё из тарифа «Сценарий + Монтаж»</li>
-        <li>Аналитика ниши, банк идей и виральных референсов</li>
-        <li>Полная режиссура съёмки и докрутка подачи</li>
-        <li>Приоритетный монтаж и A/B-тесты первых секунд</li>
-        <li>Выкладка и оформление роликов в соцсетях по графику</li>
-      </ul>
-      <a href="#contact" class="plan-cta">Работать на максимум</a>
+      <details class="compact-details plan-details">
+        <summary>Что входит</summary>
+        <ul class="plan-features">
+          <li>Всё из тарифа «Сценарий + Монтаж»</li>
+          <li>Аналитика ниши, банк идей и виральных референсов</li>
+          <li>Полная режиссура съёмки и докрутка подачи</li>
+          <li>Приоритетный монтаж и A/B-тесты первых секунд</li>
+          <li>Выкладка и оформление роликов в соцсетях по графику</li>
+</ul>
+      </details>
+      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%92%D0%B8%D0%B4%D0%B5%D0%BE-%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta" target="_blank" rel="noopener" aria-label="Обсудить тариф «Видео-партнёр» в Telegram">Обсудить в Telegram</a>
     </div>
 
   </div>
 
-  <div class="pricing-note">
-    <div class="pricing-note-item">
-      <span class="pricing-note-mark">＊</span>
-      <p><strong>Как формируется точная стоимость:</strong> стартовая цена указана для разговорных и экспертных роликов со стандартной плотностью графики. Если проекту нужна сложная 3D/моушн-анимация, плотная инфографика или ИИ-генерация сцен — оцениваем задачу индивидуально до старта работы.</p>
-    </div>
-    <div class="pricing-note-item">
-      <span class="pricing-note-mark">＊</span>
-      <p><strong>Условия месячного пакета:</strong> базовый пакет включает 16 роликов (стабильный постинг 4 раза в неделю). При необходимости объём можно адаптировать под ваш контент-план.</p>
-    </div>
-    <div class="pricing-note-item">
-      <span class="pricing-note-mark">＊</span>
-      <p>Длинные горизонтальные видео (YouTube-выпуски, подкасты, интервью) рассчитываются индивидуально под хронометраж и сложность продакшна.</p>
-    </div>
-  </div>
+  <details class="compact-details pricing-note">
+    <summary>Условия и точная стоимость</summary>
+    <p>Стартовые цены указаны для разговорных и экспертных роликов. Сложную 3D-графику, инфографику, ИИ-сцены и длинные видео оцениваю отдельно до старта.</p>
+    <p>В месячном пакете 16 роликов. Объём можно адаптировать под твой график публикаций.</p>
+  </details>
 </section>
 
 <!-- CONTACT -->
@@ -1772,7 +1620,7 @@
   <div class="contact-info">
     <p class="section-label">Контакты</p>
     <h2>Давай работать</h2>
-    <p class="section-intro" style="margin-bottom:2.5rem;">Напиши напрямую в любой удобный мессенджер — расскажите про проект, и я отвечу в течение дня.</p>
+    <p class="section-intro">Напиши, какой ролик нужен и к какому сроку. Отвечу в течение дня.</p>
     <div class="contact-links">
       <a href="https://t.me/Kiruxa_ae" class="contact-link" target="_blank">
         <span class="contact-link-icon">
@@ -1821,6 +1669,30 @@
       client: "Блогер 2M+ / Василиса Кедрова"
     },
     {
+      embedUrl: "https://www.youtube.com/embed/Z8-lJx-H5fc",
+      thumb: "https://i.imgur.com/WnyyVBt.jpeg",
+      category: "business",
+      format: "vertical",
+      title: "Обзор премиальной недвижимости",
+      client: "Концепт / Недвижимость"
+    },
+    {
+      embedUrl: "https://www.youtube.com/embed/z_GSW1XOC8g",
+      thumb: "https://i.imgur.com/n392Wc3.jpeg",
+      category: "promo",
+      format: "horizontal",
+      title: "Авторский шоурил / Motion & FX",
+      client: "Kiruxa_ae"
+    },
+    {
+      embedUrl: "https://www.youtube.com/embed/IUwjCsRYMSU",
+      thumb: "https://i.imgur.com/owEuH1t.png",
+      category: "business",
+      format: "horizontal",
+      title: "Экспертный выпуск: Бизнес & Предпринимательство",
+      client: "Vladimir Shagarov / Бизнес"
+    },
+    {
       embedUrl: "https://www.youtube.com/embed/0_jiiW8jitY",
       thumb: "https://i.imgur.com/26Zskvz.jpeg",
       category: "promo",
@@ -1833,7 +1705,7 @@
       thumb: "https://i.imgur.com/jtWvWik.jpeg",
       category: "business",
       format: "vertical",
-      title: "Турнир CS2 (35.8K просмотров) · Сценарий & Монтаж",
+      title: "Приглашение на турнир (35,8 тыс. просмотров)",
       client: "ПК Клуб / CYBERZONE.LV"
     },
     {
@@ -1845,7 +1717,7 @@
       client: "ПК Клуб / CYBERZONE.LV"
     },
     {
-      embedUrl: "https://www.youtube.com/shorts/UAllf46uX8A",
+      embedUrl: "https://www.youtube.com/embed/UAllf46uX8A",
       thumb: "https://i.imgur.com/NhLBW0r.png",
       category: "business",
       format: "vertical",
@@ -1875,22 +1747,6 @@
       format: "horizontal",
       title: "Промо-фильм училища (Часть 3)",
       client: "ППКУ им. Героя России Ф. Кузьмина"
-    },
-    {
-      embedUrl: "https://www.youtube.com/embed/IUwjCsRYMSU",
-      thumb: "https://i.imgur.com/owEuH1t.png",
-      category: "business",
-      format: "horizontal",
-      title: "Экспертный выпуск: Бизнес & Предпринимательство",
-      client: "Vladimir Shagarov / Бизнес"
-    },
-    {
-      embedUrl: "https://www.youtube.com/embed/Z8-lJx-H5fc",
-      thumb: "https://i.imgur.com/WnyyVBt.jpeg",
-      category: "business",
-      format: "vertical",
-      title: "Обзор премиальной недвижимости",
-      client: "Концепт / Недвижимость"
     },
     {
       embedUrl: "https://www.youtube.com/embed/29RFyqK1plA",
@@ -1955,14 +1811,6 @@
       format: "vertical",
       title: "Вирусный шортс / Юмор",
       client: "Концепт / Развлекательный"
-    },
-    {
-      embedUrl: "https://www.youtube.com/embed/z_GSW1XOC8g",
-      thumb: "https://i.imgur.com/n392Wc3.jpeg",
-      category: "promo",
-      format: "horizontal",
-      title: "Авторский шоурил / Motion & FX",
-      client: "Kiruxa_ae"
     }
   ];
 
@@ -2000,23 +1848,26 @@
     }
     const visibleItems = items.slice(0, galleryVisibleCount);
 
-    grid.innerHTML = visibleItems.map((v, i) => `
-      <div class="gallery-item" data-id="${i}" data-embed="${v.embedUrl}" data-format="${v.format || 'vertical'}" ${v.format === 'horizontal' ? 'style="grid-column: span 2"' : ''}>
-        <div class="gallery-thumb ${v.format === 'horizontal' ? 'horizontal' : 'vertical'}">
-          <img src="${v.thumb}" style="width:100%;height:100%;object-fit:cover;display:block" alt="${v.title}">
-          <div class="gallery-thumb-cover">
-            <div class="gallery-play">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            </div>
-          </div>
-        </div>
-        <div class="gallery-info">
-          <p class="gallery-info-level">${CATEGORY_LABELS[v.category] || 'Видео'} · ${v.format === 'horizontal' ? 'Горизонтальное' : 'Вертикальное'}</p>
-          <p class="gallery-info-title">${v.title}</p>
-          <p class="gallery-info-client">${v.client}</p>
-        </div>
-      </div>
-    `).join('');
+    grid.innerHTML = visibleItems.map(v => {
+      const isHorizontal = v.format === 'horizontal';
+      return `
+        <button type="button" class="gallery-item${isHorizontal ? ' gallery-item-wide' : ''}" data-embed="${v.embedUrl}" data-format="${v.format}">
+          <span class="gallery-thumb ${v.format}">
+            <img src="${v.thumb}" alt="" loading="lazy" decoding="async">
+            <span class="gallery-thumb-cover" aria-hidden="true">
+              <span class="gallery-play">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              </span>
+            </span>
+          </span>
+          <span class="gallery-info">
+            <span class="gallery-info-level">${CATEGORY_LABELS[v.category] || 'Видео'}</span>
+            <span class="gallery-info-title">${v.title}</span>
+            <span class="gallery-info-client">${v.client}</span>
+          </span>
+        </button>
+      `;
+    }).join('');
 
     grid.querySelectorAll('.gallery-item').forEach(el => {
       el.addEventListener('click', () => openModal(el.dataset.embed, el.dataset.format));
@@ -2031,8 +1882,10 @@
   }
 
   document.getElementById('galleryMore').addEventListener('click', () => {
+    const nextCard = galleryVisibleCount;
     galleryVisibleCount += getStepCount();
     buildGallery(galleryCurrentFilter, false);
+    document.querySelectorAll('.gallery-item')[nextCard]?.focus({ preventScroll: true });
   });
 
   let lastIsMobile = isMobileGallery();
@@ -2046,8 +1899,10 @@
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       buildGallery(btn.dataset.filter);
     });
   });
@@ -2062,7 +1917,7 @@
       toggleBtns.forEach(b => {
         const isActive = b === btn;
         b.classList.toggle('active', isActive);
-        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
 
       pricingCards.forEach(card => {
@@ -2120,23 +1975,31 @@
     });
   });
 
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  let modalTrigger;
+
   function openModal(embedUrl, format) {
+    modalTrigger = document.activeElement;
     const modal = document.getElementById('modalVideo');
     const inner = document.querySelector('.modal-inner');
     const isHorizontal = format === 'horizontal';
     modal.className = 'modal-video' + (isHorizontal ? ' horizontal' : '');
     inner.style.maxWidth = isHorizontal ? 'min(960px, 94vw)' : 'min(440px, 92vw)';
-    modal.innerHTML = `<iframe src="${embedUrl}" allowfullscreen allow="autoplay"></iframe>`;
-    document.getElementById('modalOverlay').classList.add('open');
+    modal.innerHTML = `<iframe title="Видео из портфолио" src="${embedUrl}" allowfullscreen allow="autoplay"></iframe>`;
+    modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+    modalClose.focus();
   }
   function closeModal() {
+    if (!modalOverlay.classList.contains('open')) return;
     document.getElementById('modalVideo').innerHTML = '';
-    document.getElementById('modalOverlay').classList.remove('open');
+    modalOverlay.classList.remove('open');
     document.body.style.overflow = '';
+    modalTrigger?.focus({ preventScroll: true });
   }
-  document.getElementById('modalClose').addEventListener('click', closeModal);
-  document.getElementById('modalOverlay').addEventListener('click', e => {
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', e => {
     if (e.target === e.currentTarget) closeModal();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
@@ -2144,15 +2007,26 @@
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.querySelector('.nav-links');
   navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('open');
-    navLinks.classList.toggle('open');
+    const isOpen = navToggle.classList.toggle('open');
+    navLinks.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
   });
   navLinks.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       navToggle.classList.remove('open');
       navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Открыть меню');
     });
   });
+
+  const approach = document.getElementById('approach');
+  function openLinkedApproach() {
+    if (location.hash === '#approach') approach.open = true;
+  }
+  window.addEventListener('hashchange', openLinkedApproach);
+  openLinkedApproach();
 
   buildGallery('all', true);
 

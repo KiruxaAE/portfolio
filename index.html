@@ -280,33 +280,51 @@
   }
   .hero-cta-secondary:hover { background: var(--bg3); }
   .hero-cta:focus-visible,
-  .hero-project:focus-visible {
+  .hero-project:focus-visible,
+  .hero-preview-link:focus-visible {
     outline: 2px solid var(--text);
     outline-offset: 3px;
   }
-  .hero-feature {
+  .hero-stage {
     position: absolute;
     inset: 0 0 0 28%;
-    display: block;
     overflow: hidden;
-    color: #fff;
-    text-decoration: none;
+    background: radial-gradient(ellipse at 75% 35%, #321b28, #0b0b0d 68%);
   }
-  .hero-feature img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 54% 36%;
-  }
-  .hero-feature::after {
+  .hero-stage::after {
     content: "";
     position: absolute;
     inset: 0;
+    pointer-events: none;
     background:
       linear-gradient(90deg, #0b0b0d 0%, rgba(11,11,13,0.82) 16%, transparent 58%),
       linear-gradient(0deg, #0b0b0d 3%, rgba(11,11,13,0.62) 20%, transparent 59%);
   }
-  .hero-feature-caption {
+  .hero-stage-default, .hero-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.22s ease;
+  }
+  .hero-stage-default {
+    object-fit: contain;
+    object-position: 79% center;
+    padding: 4.5rem 2vw 5rem;
+  }
+  .hero-preview {
+    object-fit: cover;
+    object-position: 54% 36%;
+    opacity: 0;
+  }
+  .hero-stage.is-previewing .hero-stage-default { opacity: 0; }
+  .hero-stage.is-previewing .hero-preview { opacity: 1; }
+  .hero-stage.is-vertical .hero-preview {
+    object-fit: contain;
+    object-position: 80% center;
+    padding: 4.5rem 2vw 5.2rem;
+  }
+  .hero-preview-caption {
     position: absolute;
     z-index: 1;
     right: max(5vw, calc((100% - 1500px) / 2));
@@ -316,69 +334,62 @@
     max-width: 90%;
     padding: 0.8rem 1rem;
     border-left: 3px solid #d86375;
-    background: rgba(11,11,13,0.86);
+    background: rgba(11,11,13,0.9);
+    color: #fff;
   }
-  .hero-feature-caption small {
+  .hero-preview-caption[hidden], .hero-preview-link[hidden] { display: none; }
+  .hero-preview-caption small {
     color: #ffc0ca;
     font-size: 0.76rem;
     font-weight: 700;
   }
-  .hero-feature-caption strong {
+  .hero-preview-caption strong {
     font-family: var(--font-heading);
     font-size: clamp(1.45rem, 2.4vw, 2.1rem);
     line-height: 1.2;
   }
-  .hero-feature-caption span {
+  .hero-preview-link {
+    width: fit-content;
+    color: #fff;
     font-size: 0.81rem;
-    text-decoration: underline;
     text-underline-offset: 0.22em;
   }
   .hero-projects {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.65rem;
   }
   .hero-project {
     min-width: 0;
-    overflow: hidden;
+    min-height: 70px;
+    display: grid;
+    align-content: center;
+    gap: 0.16rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid rgba(240,237,232,0.23);
     border-radius: 6px;
+    background: #17171a;
     color: #fff;
     text-decoration: none;
-  }
-  .hero-project:not(.hero-feature) {
-    display: grid;
-    grid-template-columns: clamp(5.5rem, 9vw, 9.5rem) minmax(0, 1fr);
-    min-height: 70px;
-    align-items: center;
-    border: 1px solid rgba(240,237,232,0.2);
-    background: #17171a;
-    transition: border-color 0.2s;
-  }
-  .hero-project:hover { border-color: #e48696; }
-  .hero-project:not(.hero-feature) img {
-    width: 100%;
-    height: 100%;
-    max-height: 76px;
-    object-fit: cover;
-    display: block;
-  }
-  .hero-project-cyber img { object-position: center 32%; }
-  .hero-project-reels img { object-position: center 25%; }
-  .hero-project-caption {
-    display: grid;
-    gap: 0.18rem;
-    padding: 0.55rem 0.75rem;
-    font-size: 0.88rem;
-    line-height: 1.3;
+    font-size: 0.93rem;
     font-weight: 700;
+    line-height: 1.3;
     overflow-wrap: anywhere;
+    transition: background 0.2s, border-color 0.2s;
   }
-  .hero-project-caption small {
+  .hero-project:hover, .hero-project.is-active {
+    background: #291a22;
+    border-color: #e48696;
+  }
+  .hero-project small {
     color: #f5acb8;
     font-size: 0.75rem;
     font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-stage-default, .hero-preview { transition: none; }
   }
 
   /* SKILLS STRIP */
@@ -1245,11 +1256,11 @@
     #hero { min-height: 0; gap: 0.85rem; padding-block: 6.1rem 2.8rem; }
     .hero-layout, .hero-projects { max-width: 42rem; }
     .hero-content { width: 100%; padding: 0 0 1.45rem; }
-    .hero-feature { position: relative; inset: auto; aspect-ratio: 16 / 9; }
-    .hero-feature::after { background: linear-gradient(0deg, rgba(11,11,13,0.55), transparent 38%); }
-    .hero-feature-caption { left: 0.7rem; right: auto; bottom: 0.7rem; }
-    .hero-project:not(.hero-feature) { grid-template-columns: minmax(0, 1fr); align-content: start; }
-    .hero-project:not(.hero-feature) img { aspect-ratio: 2 / 1; height: auto; }
+    .hero-stage { position: relative; inset: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
+    .hero-stage::after { background: linear-gradient(0deg, rgba(11,11,13,0.55), transparent 38%); }
+    .hero-stage-default { object-position: 70% center; padding: 0; }
+    .hero-stage.is-vertical .hero-preview { object-position: 78% center; padding: 0; }
+    .hero-preview-caption { left: 0.65rem; right: auto; bottom: 0.65rem; }
     .nav-toggle { display: flex; }
     .nav-links {
       position: fixed;
@@ -1290,12 +1301,12 @@
     .section-intro { font-size: 0.92rem; margin-bottom: 1.45rem; }
     .hero-sub { font-size: 0.97rem; margin-bottom: 1.1rem; }
     .hero-actions > a { flex: 1 1 8rem; padding-inline: 0.55rem; }
-    .hero-projects { gap: 0.35rem; }
-    .hero-project-caption { font-size: 0.7rem; padding: 0.45rem 0.3rem; }
-    .hero-project-caption small { font-size: 0.62rem; }
-    .hero-feature-caption { padding: 0.45rem 0.65rem; }
-    .hero-feature-caption strong { font-size: 1.25rem; }
-    .hero-feature-caption small, .hero-feature-caption span { font-size: 0.7rem; }
+    .hero-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.42rem; }
+    .hero-project { min-height: 54px; font-size: 0.79rem; padding: 0.45rem 0.55rem; }
+    .hero-project small { font-size: 0.69rem; }
+    .hero-preview-caption { padding: 0.4rem 0.6rem; }
+    .hero-preview-caption strong { font-size: 1.14rem; }
+    .hero-preview-caption small, .hero-preview-link { font-size: 0.72rem; }
 
     .cases-grid { gap: 1rem; }
     .case-card { padding: 1.1rem 0.85rem; }
@@ -1377,34 +1388,35 @@
         <a href="#gallery" class="hero-cta hero-cta-secondary">Смотреть работы</a>
       </div>
     </div>
-    <a class="hero-project hero-feature" href="#kidala-series">
-      <img src="media/thumbs/kidala-series-01.jpg" alt="" width="720" height="405" fetchpriority="high">
-      <span class="hero-feature-caption">
-        <small>ИИ-сериал · 2 серии</small>
-        <strong>Кидала на полтора ляма</strong>
-        <span>Открыть кейс</span>
-      </span>
-    </a>
+    <div class="hero-stage" id="heroStage">
+      <img class="hero-stage-default" src="media/thumbs/photo-760.jpg"
+           srcset="media/thumbs/photo-360.jpg 360w, media/thumbs/photo-760.jpg 760w"
+           sizes="(max-width: 820px) 55vw, 520px" alt="" fetchpriority="high">
+      <img class="hero-preview" alt="" decoding="async">
+      <div class="hero-preview-caption" hidden>
+        <small></small>
+        <strong></strong>
+        <a class="hero-preview-link" hidden>Открыть кейс</a>
+      </div>
+    </div>
   </div>
   <div class="hero-projects" role="group" aria-label="Избранные проекты">
-      <a class="hero-project hero-project-cyber" href="#cyberzone">
-        <img src="media/thumbs/jtWvWik-360.jpg"
-             srcset="media/thumbs/jtWvWik-360.jpg 360w, media/thumbs/jtWvWik-760.jpg 760w"
-             sizes="(max-width: 820px) 30vw, 150px" decoding="async" alt="">
-        <span class="hero-project-caption">CYBERZONE.LV<small>61,1 тыс. просмотров</small></span>
-      </a>
-      <a class="hero-project hero-project-reels" href="#creator-reels">
-        <img src="media/thumbs/z0WC0kf-360.jpg"
-             srcset="media/thumbs/z0WC0kf-360.jpg 360w, media/thumbs/z0WC0kf-760.jpg 760w"
-             sizes="(max-width: 820px) 30vw, 150px" decoding="async" alt="">
-        <span class="hero-project-caption">Reels для блогеров</span>
-      </a>
-      <a class="hero-project" href="#cadet-film">
-        <img src="media/thumbs/nKj8eBR-360.jpg"
-             srcset="media/thumbs/nKj8eBR-360.jpg 360w, media/thumbs/nKj8eBR-760.jpg 760w"
-             sizes="(max-width: 820px) 30vw, 150px" decoding="async" alt="">
-        <span class="hero-project-caption">Видеовизитка ППКУ<small>1-е место · МБКБ 2026</small></span>
-      </a>
+    <a class="hero-project" href="#kidala-series" data-preview="media/thumbs/kidala-series-01.jpg"
+       data-title="Кидала на полтора ляма" data-caption="ИИ-сериал · 2 серии">
+      Кидала на полтора ляма<small>ИИ-сериал · 2 серии</small>
+    </a>
+    <a class="hero-project" href="#cyberzone" data-preview="media/thumbs/jtWvWik-760.jpg" data-format="vertical"
+       data-title="CYBERZONE.LV" data-caption="61,1 тыс. просмотров">
+      CYBERZONE.LV<small>61,1 тыс. просмотров</small>
+    </a>
+    <a class="hero-project" href="#creator-reels" data-preview="media/thumbs/z0WC0kf-760.jpg" data-format="vertical"
+       data-title="Reels для блогеров" data-caption="Василиса Кедрова и Алексей Guvmen">
+      Reels для блогеров<small>Монтаж и саунд-дизайн</small>
+    </a>
+    <a class="hero-project" href="#cadet-film" data-preview="media/thumbs/nKj8eBR-760.jpg"
+       data-title="Видеовизитка ППКУ" data-caption="1-е место · МБКБ 2026">
+      Видеовизитка ППКУ<small>1-е место · МБКБ 2026</small>
+    </a>
   </div>
 </section>
 
@@ -1776,6 +1788,80 @@
 </footer>
 
 <script>
+  const heroStage = document.getElementById('heroStage');
+  const heroPreview = heroStage.querySelector('.hero-preview');
+  const heroCaption = heroStage.querySelector('.hero-preview-caption');
+  const heroCaseLink = heroStage.querySelector('.hero-preview-link');
+  const caseButtons = document.querySelectorAll('.hero-project[data-preview]');
+  const touchInput = window.matchMedia('(hover: none)');
+  let hoveredCase = null;
+  let focusedCase = null;
+  let tappedCase = null;
+  let requestedCase = null;
+  let activeHeroCase = null;
+
+  function updateHeroPreview() {
+    const next = hoveredCase || focusedCase || tappedCase;
+    if (next === requestedCase) return;
+    requestedCase = next;
+    activeHeroCase?.classList.remove('is-active');
+    activeHeroCase = null;
+    heroStage.classList.remove('is-previewing');
+    heroCaption.hidden = true;
+    if (!next) return;
+
+    const image = new Image();
+    image.src = next.dataset.preview;
+    image.decode().then(() => {
+      if (requestedCase !== next) return;
+      heroPreview.src = image.src;
+      heroStage.classList.toggle('is-vertical', next.dataset.format === 'vertical');
+      heroCaption.querySelector('small').textContent = next.dataset.caption;
+      heroCaption.querySelector('strong').textContent = next.dataset.title;
+      heroCaseLink.href = next.href;
+      heroCaseLink.hidden = tappedCase !== next;
+      heroCaption.hidden = false;
+      heroStage.classList.add('is-previewing');
+      next.classList.add('is-active');
+      activeHeroCase = next;
+    }).catch(() => {
+      if (requestedCase === next) requestedCase = null;
+    });
+  }
+
+  caseButtons.forEach(link => {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      tappedCase = null;
+      hoveredCase = link;
+      updateHeroPreview();
+    });
+    link.addEventListener('pointerleave', () => {
+      if (hoveredCase !== link) return;
+      hoveredCase = null;
+      updateHeroPreview();
+    });
+    link.addEventListener('focus', () => {
+      if (!link.matches(':focus-visible')) return;
+      focusedCase = link;
+      updateHeroPreview();
+    });
+    link.addEventListener('blur', () => {
+      if (focusedCase !== link) return;
+      focusedCase = null;
+      updateHeroPreview();
+    });
+    link.addEventListener('click', event => {
+      const touch = event.pointerType === 'touch' || (!event.pointerType && event.detail > 0 && touchInput.matches);
+      if (!touch || tappedCase === link) return;
+      event.preventDefault();
+      hoveredCase = null;
+      focusedCase = null;
+      tappedCase = link;
+      updateHeroPreview();
+    });
+  });
+
   const VIDEOS = [
     {
       embedUrl: "https://www.youtube.com/embed/r_xL0MLVOrA?autoplay=1&playsinline=1",

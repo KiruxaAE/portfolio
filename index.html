@@ -320,6 +320,59 @@
     color: #fff;
   }
 
+  /* SKILLS STRIP */
+  .skills-strip {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .skills-strip-track {
+    display: flex;
+    width: max-content;
+    animation: skills-strip-scroll 28s linear infinite;
+  }
+  .skills-strip:hover .skills-strip-track { animation-play-state: paused; }
+  .skills-strip-group {
+    display: flex;
+    flex: none;
+    min-width: 100vw;
+    justify-content: space-around;
+    align-items: center;
+    list-style: none;
+  }
+  .skills-strip-item {
+    display: flex;
+    align-items: center;
+    gap: 1.65rem;
+    padding: 0.9rem 0.9rem;
+    color: #bdb5b0;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .skills-strip-item::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #b24b60;
+  }
+  @keyframes skills-strip-scroll {
+    to { transform: translateX(-50%); }
+  }
+  @media (max-width: 600px) {
+    .skills-strip { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skills-strip-track { width: auto; animation: none; }
+    .skills-strip-group { min-width: 0; width: 100%; flex-wrap: wrap; }
+    .skills-strip-group + .skills-strip-group { display: none; }
+    .skills-strip-item { padding-block: 0.55rem; }
+  }
+
   /* ABOUT */
   .about-grid {
     max-width: var(--container);
@@ -1269,6 +1322,29 @@
     </button>
   </div>
 </section>
+
+<div class="skills-strip" aria-hidden="true">
+  <div class="skills-strip-track">
+    <ul class="skills-strip-group">
+      <li class="skills-strip-item">Хуки и удержание</li>
+      <li class="skills-strip-item">Reels и Shorts</li>
+      <li class="skills-strip-item">After Effects</li>
+      <li class="skills-strip-item">Premiere Pro</li>
+      <li class="skills-strip-item">Саунд-дизайн</li>
+      <li class="skills-strip-item">Режиссура съёмки</li>
+      <li class="skills-strip-item">YouTube</li>
+    </ul>
+    <ul class="skills-strip-group">
+      <li class="skills-strip-item">Хуки и удержание</li>
+      <li class="skills-strip-item">Reels и Shorts</li>
+      <li class="skills-strip-item">After Effects</li>
+      <li class="skills-strip-item">Premiere Pro</li>
+      <li class="skills-strip-item">Саунд-дизайн</li>
+      <li class="skills-strip-item">Режиссура съёмки</li>
+      <li class="skills-strip-item">YouTube</li>
+    </ul>
+  </div>
+</div>
 
 <!-- CASES -->
 <section id="cases">

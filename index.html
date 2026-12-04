@@ -21,6 +21,7 @@
     --border: rgba(255,255,255,0.08);
     --border-hover: rgba(139,31,48,0.5);
     --container: 1200px;
+    --hero-container: 1500px;
     --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
     --font-body: 'Manrope', Arial, sans-serif;
   }
@@ -105,7 +106,7 @@
     padding: 1.1rem 5vw;
   }
   .nav-inner {
-    max-width: var(--container);
+    max-width: var(--hero-container);
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -192,19 +193,26 @@
 
   /* HERO */
   #hero {
+    isolation: isolate;
     display: grid;
+    grid-template-rows: 1fr auto;
     align-items: center;
-    padding: 7.75rem 5vw 3.5rem;
+    min-height: min(96svh, 57rem);
+    padding: 7.5rem 5vw 1.6rem;
+    background: #0b0b0d;
     border-bottom: 1px solid var(--border);
   }
-  .hero-layout {
+  .hero-layout,
+  .hero-projects {
     width: 100%;
-    max-width: var(--container);
+    max-width: var(--hero-container);
     margin-inline: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(54%, 42rem);
+    padding-block: 1.2rem 2rem;
   }
   .hero-status {
     display: flex;
@@ -225,7 +233,7 @@
   }
   #hero h1 {
     font-family: var(--font-heading);
-    font-size: clamp(3.9rem, 6.7vw, 7rem);
+    font-size: clamp(4.5rem, 8.3vw, 9.2rem);
     line-height: 1.06;
     letter-spacing: 0.01em;
     margin-bottom: 1.15rem;
@@ -235,8 +243,8 @@
     display: block;
     margin-top: 0.35em;
     color: #e48696;
-    font-size: 0.5em;
-    line-height: 1.15;
+    font-size: clamp(1.7rem, 3.25vw, 3.35rem);
+    line-height: 1.12;
   }
   .hero-sub {
     color: #c9c1bc;
@@ -276,45 +284,94 @@
     outline: 2px solid var(--text);
     outline-offset: 3px;
   }
-  .hero-projects {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-    aspect-ratio: 1.6;
-  }
-  .hero-project {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    min-width: 0;
+  .hero-feature {
+    position: absolute;
+    inset: 0 0 0 28%;
+    display: block;
     overflow: hidden;
-    border: 1px solid rgba(240,237,232,0.2);
-    border-radius: 6px;
-    background: var(--bg3);
     color: #fff;
     text-decoration: none;
-    transition: border-color 0.2s;
   }
-  .hero-project:hover { border-color: #e48696; }
-  .hero-project-primary { grid-row: span 2; }
-  .hero-project img {
-    position: absolute;
-    inset: 0;
+  .hero-feature img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 54% 36%;
   }
-  .hero-project-reels img { object-position: center 38%; }
-  .hero-project-caption {
-    position: relative;
-    width: 100%;
+  .hero-feature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #0b0b0d 0%, rgba(11,11,13,0.82) 16%, transparent 58%),
+      linear-gradient(0deg, #0b0b0d 3%, rgba(11,11,13,0.62) 20%, transparent 59%);
+  }
+  .hero-feature-caption {
+    position: absolute;
+    z-index: 1;
+    right: max(5vw, calc((100% - 1500px) / 2));
+    bottom: 8.4rem;
     display: grid;
-    gap: 0.12rem;
-    padding: 1.8rem 0.85rem 0.75rem;
-    background: linear-gradient(transparent, rgba(8,8,8,0.93));
-    font-size: 0.92rem;
-    line-height: 1.25;
+    gap: 0.22rem;
+    max-width: 90%;
+    padding: 0.8rem 1rem;
+    border-left: 3px solid #d86375;
+    background: rgba(11,11,13,0.86);
+  }
+  .hero-feature-caption small {
+    color: #ffc0ca;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .hero-feature-caption strong {
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+    line-height: 1.2;
+  }
+  .hero-feature-caption span {
+    font-size: 0.81rem;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  .hero-projects {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .hero-project {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .hero-project:not(.hero-feature) {
+    display: grid;
+    grid-template-columns: clamp(5.5rem, 9vw, 9.5rem) minmax(0, 1fr);
+    min-height: 70px;
+    align-items: center;
+    border: 1px solid rgba(240,237,232,0.2);
+    background: #17171a;
+    transition: border-color 0.2s;
+  }
+  .hero-project:hover { border-color: #e48696; }
+  .hero-project:not(.hero-feature) img {
+    width: 100%;
+    height: 100%;
+    max-height: 76px;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-project-cyber img { object-position: center 32%; }
+  .hero-project-reels img { object-position: center 25%; }
+  .hero-project-caption {
+    display: grid;
+    gap: 0.18rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.88rem;
+    line-height: 1.3;
     font-weight: 700;
     overflow-wrap: anywhere;
   }
@@ -511,14 +568,7 @@
     object-fit: cover;
     filter: brightness(0.82);
   }
-  .case-breakdown-poster .gallery-play {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    color: #fff;
-    background: var(--accent);
-  }
-  .case-breakdown-poster:hover .gallery-play { background: var(--accent2); }
+  .case-breakdown-poster .gallery-play { position: absolute; }
   .case-breakdown-moments { grid-area: moments; min-width: 0; }
   .case-breakdown-moments h4 {
     margin-bottom: 0.6rem;
@@ -659,7 +709,7 @@
   .case-preview-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.38);
+    background: rgba(0,0,0,0.14);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -669,7 +719,7 @@
     text-align: center;
     transition: background 0.2s;
   }
-  .case-preview-card:hover .case-preview-overlay { background: rgba(0,0,0,0.2); }
+  .case-preview-card:hover .case-preview-overlay { background: rgba(0,0,0,0.04); }
   .case-preview-label {
     font-size: 0.72rem;
     letter-spacing: 0.08em;
@@ -681,19 +731,24 @@
     backdrop-filter: blur(4px);
   }
   .gallery-play {
-    width: 48px; height: 48px;
-    border: 1px solid rgba(255,255,255,0.6);
+    flex: none;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #fff;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(4px);
-    background: rgba(0,0,0,0.4);
-    transition: transform 0.2s, border-color 0.2s;
+    background: #861e33;
+    color: #fff;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.72);
+    transition: transform 0.2s, background 0.2s;
   }
-  .case-preview-card:hover .gallery-play {
-    border-color: var(--accent);
-    transform: scale(1.08);
+  .gallery-play svg { margin-left: 2px; }
+  .case-preview-card:hover .gallery-play,
+  .gallery-item:hover .gallery-play,
+  .case-breakdown-poster:hover .gallery-play {
+    background: #a82d46;
+    transform: scale(1.07);
   }
 
   .compact-details {
@@ -789,10 +844,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0,0,0,0.3);
+    background: rgba(0,0,0,0.13);
     transition: background 0.2s;
   }
-  .gallery-item:hover .gallery-thumb-cover { background: rgba(0,0,0,0.15); }
+  .gallery-item:hover .gallery-thumb-cover { background: rgba(0,0,0,0.04); }
   .gallery-info { padding: 0.85rem 0 0; }
   .gallery-info-level {
     font-size: 0.7rem;
@@ -1187,8 +1242,14 @@
   }
 
   @media (max-width: 820px) {
-    #hero { padding-block: 6.5rem 2.8rem; }
-    .hero-layout { grid-template-columns: minmax(0, 1fr); max-width: 38rem; gap: 1.65rem; }
+    #hero { min-height: 0; gap: 0.85rem; padding-block: 6.1rem 2.8rem; }
+    .hero-layout, .hero-projects { max-width: 42rem; }
+    .hero-content { width: 100%; padding: 0 0 1.45rem; }
+    .hero-feature { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+    .hero-feature::after { background: linear-gradient(0deg, rgba(11,11,13,0.55), transparent 38%); }
+    .hero-feature-caption { left: 0.7rem; right: auto; bottom: 0.7rem; }
+    .hero-project:not(.hero-feature) { grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .hero-project:not(.hero-feature) img { aspect-ratio: 2 / 1; height: auto; }
     .nav-toggle { display: flex; }
     .nav-links {
       position: fixed;
@@ -1223,15 +1284,18 @@
     section { padding: 2.75rem 5vw; }
     #hero { padding: 5.6rem 5vw 2.2rem; }
     #hero h1 { font-size: clamp(3.35rem, 14vw, 4.4rem); margin-bottom: 0.9rem; }
-    .hero-formats { font-size: 0.54em; }
+    .hero-formats { font-size: clamp(1.52rem, 6.1vw, 2.1rem); }
     .hero-status { margin-bottom: 0.8rem; }
     h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
     .section-intro { font-size: 0.92rem; margin-bottom: 1.45rem; }
     .hero-sub { font-size: 0.97rem; margin-bottom: 1.1rem; }
     .hero-actions > a { flex: 1 1 8rem; padding-inline: 0.55rem; }
-    .hero-projects { aspect-ratio: 1.45; gap: 0.4rem; }
-    .hero-project-caption { font-size: 0.79rem; padding: 1.2rem 0.45rem 0.5rem; }
-    .hero-project-caption small { font-size: 0.68rem; }
+    .hero-projects { gap: 0.35rem; }
+    .hero-project-caption { font-size: 0.7rem; padding: 0.45rem 0.3rem; }
+    .hero-project-caption small { font-size: 0.62rem; }
+    .hero-feature-caption { padding: 0.45rem 0.65rem; }
+    .hero-feature-caption strong { font-size: 1.25rem; }
+    .hero-feature-caption small, .hero-feature-caption span { font-size: 0.7rem; }
 
     .cases-grid { gap: 1rem; }
     .case-card { padding: 1.1rem 0.85rem; }
@@ -1313,26 +1377,34 @@
         <a href="#gallery" class="hero-cta hero-cta-secondary">Смотреть работы</a>
       </div>
     </div>
-    <div class="hero-projects" role="group" aria-label="Избранные проекты">
-      <a class="hero-project hero-project-primary" href="#cyberzone">
+    <a class="hero-project hero-feature" href="#kidala-series">
+      <img src="media/thumbs/kidala-series-01.jpg" alt="" width="720" height="405" fetchpriority="high">
+      <span class="hero-feature-caption">
+        <small>ИИ-сериал · 2 серии</small>
+        <strong>Кидала на полтора ляма</strong>
+        <span>Открыть кейс</span>
+      </span>
+    </a>
+  </div>
+  <div class="hero-projects" role="group" aria-label="Избранные проекты">
+      <a class="hero-project hero-project-cyber" href="#cyberzone">
         <img src="media/thumbs/jtWvWik-360.jpg"
              srcset="media/thumbs/jtWvWik-360.jpg 360w, media/thumbs/jtWvWik-760.jpg 760w"
-             sizes="(max-width: 600px) 48vw, 340px" fetchpriority="high" alt="">
+             sizes="(max-width: 820px) 30vw, 150px" decoding="async" alt="">
         <span class="hero-project-caption">CYBERZONE.LV<small>61,1 тыс. просмотров</small></span>
       </a>
       <a class="hero-project hero-project-reels" href="#creator-reels">
         <img src="media/thumbs/z0WC0kf-360.jpg"
              srcset="media/thumbs/z0WC0kf-360.jpg 360w, media/thumbs/z0WC0kf-760.jpg 760w"
-             sizes="(max-width: 600px) 48vw, 340px" decoding="async" alt="">
+             sizes="(max-width: 820px) 30vw, 150px" decoding="async" alt="">
         <span class="hero-project-caption">Reels для блогеров</span>
       </a>
       <a class="hero-project" href="#cadet-film">
         <img src="media/thumbs/nKj8eBR-360.jpg"
              srcset="media/thumbs/nKj8eBR-360.jpg 360w, media/thumbs/nKj8eBR-760.jpg 760w"
-             sizes="(max-width: 600px) 48vw, 340px" decoding="async" alt="">
+             sizes="(max-width: 820px) 30vw, 150px" decoding="async" alt="">
         <span class="hero-project-caption">Видеовизитка ППКУ<small>1-е место · МБКБ 2026</small></span>
       </a>
-    </div>
   </div>
 </section>
 
@@ -1537,6 +1609,7 @@
     <button class="filter-btn" type="button" data-filter="business" aria-pressed="false">Бизнес &amp; Эксперты</button>
     <button class="filter-btn" type="button" data-filter="viral" aria-pressed="false">Вирусные Reels</button>
     <button class="filter-btn" type="button" data-filter="promo" aria-pressed="false">YouTube &amp; Промо</button>
+    <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">ИИ-видео</button>
   </div>
   <div class="gallery-grid" id="galleryGrid"></div>
   <div style="text-align: center;">
@@ -1704,6 +1777,22 @@
 
 <script>
   const VIDEOS = [
+    {
+      embedUrl: "https://www.youtube.com/embed/r_xL0MLVOrA?autoplay=1&playsinline=1",
+      thumb: "media/thumbs/kidala-series-01.jpg",
+      category: "ai",
+      format: "horizontal",
+      title: "Кидала на полтора ляма · Серия 1",
+      client: "Сценарий, генерация и монтаж"
+    },
+    {
+      embedUrl: "https://www.youtube.com/embed/UAfWpus3M1c?autoplay=1&playsinline=1",
+      thumb: "https://i.ytimg.com/vi/UAfWpus3M1c/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKQMa8AEB-AH-CYAC0AWKAgwIABABGGUgYyhOMA8=&rs=AOn4CLDK14Hzt-cl_HWQSw4F_lhu_qmVJQ",
+      category: "ai",
+      format: "horizontal",
+      title: "Кидала на полтора ляма · Серия 2",
+      client: "Сценарий, генерация и монтаж"
+    },
     {
       embedUrl: "https://www.youtube.com/embed/7FqWDmHaOx4",
       thumb: "media/thumbs/z0WC0kf-760.jpg",
@@ -1880,7 +1969,8 @@
   const CATEGORY_LABELS = {
     business: 'Бизнес & Эксперты',
     viral: 'Вирусный контент',
-    promo: 'YouTube & Промо'
+    promo: 'YouTube & Промо',
+    ai: 'ИИ-сериал'
   };
 
   const GALLERY_INITIAL_DESKTOP = 6;
@@ -1917,7 +2007,7 @@
       return `
         <button type="button" class="gallery-item${isHorizontal ? ' gallery-item-wide' : ''}" data-embed="${v.embedUrl}" data-format="${v.format}">
           <span class="gallery-thumb ${v.format}">
-            <img src="${v.thumb}" srcset="${v.thumbSet}" sizes="${sizes}" alt="" loading="lazy" decoding="async">
+            <img src="${v.thumb}" ${v.thumbSet ? `srcset="${v.thumbSet}" sizes="${sizes}"` : ''} alt="" loading="lazy" decoding="async">
             <span class="gallery-thumb-cover" aria-hidden="true">
               <span class="gallery-play">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>

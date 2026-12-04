@@ -159,7 +159,7 @@
 
   /* SECTION DEFAULTS */
   section {
-    padding: 6.5rem 5vw;
+    padding: clamp(4rem, 6vw, 5rem) 5vw;
     position: relative;
   }
   .section-label {
@@ -194,8 +194,7 @@
   #hero {
     display: grid;
     align-items: center;
-    min-height: min(100svh, 51rem);
-    padding: 7rem 5vw 3.5rem;
+    padding: 7.75rem 5vw 3.5rem;
     border-bottom: 1px solid var(--border);
   }
   .hero-layout {
@@ -273,51 +272,56 @@
   }
   .hero-cta-secondary:hover { background: var(--bg3); }
   .hero-cta:focus-visible,
-  .hero-reel:focus-visible {
+  .hero-project:focus-visible {
     outline: 2px solid var(--text);
-    outline-offset: 4px;
+    outline-offset: 3px;
   }
-  .hero-reel {
+  .hero-projects {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    aspect-ratio: 1.6;
+  }
+  .hero-project {
     position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    padding: 0;
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
     overflow: hidden;
     border: 1px solid rgba(240,237,232,0.2);
-    border-radius: 7px;
+    border-radius: 6px;
     background: var(--bg3);
-    color: var(--text);
-    cursor: pointer;
-    text-align: left;
+    color: #fff;
+    text-decoration: none;
     transition: border-color 0.2s;
   }
-  .hero-reel:hover { border-color: #e48696; }
-  .hero-reel img {
-    display: block;
+  .hero-project:hover { border-color: #e48696; }
+  .hero-project-primary { grid-row: span 2; }
+  .hero-project img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .hero-reel-caption {
-    position: absolute;
-    inset: auto 0 0;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 2.25rem 1rem 0.95rem;
-    background: linear-gradient(transparent, rgba(8,8,8,0.94));
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
-  .hero-reel-play {
+  .hero-project-reels img { object-position: center 38%; }
+  .hero-project-caption {
+    position: relative;
+    width: 100%;
     display: grid;
-    width: 2.65rem;
-    height: 2.65rem;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
+    gap: 0.12rem;
+    padding: 1.8rem 0.85rem 0.75rem;
+    background: linear-gradient(transparent, rgba(8,8,8,0.93));
+    font-size: 0.92rem;
+    line-height: 1.25;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .hero-project-caption small {
+    color: #f5acb8;
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 
   /* SKILLS STRIP */
@@ -712,7 +716,7 @@
     outline: 2px solid var(--text);
     outline-offset: 3px;
   }
-  #approach, #cyberzone, section[id] { scroll-margin-top: 70px; }
+  #approach, .case-card[id], section[id] { scroll-margin-top: 70px; }
 
   /* GALLERY */
   .gallery-filters {
@@ -1183,7 +1187,7 @@
   }
 
   @media (max-width: 820px) {
-    #hero { min-height: 0; padding-block: 6.5rem 2.8rem; }
+    #hero { padding-block: 6.5rem 2.8rem; }
     .hero-layout { grid-template-columns: minmax(0, 1fr); max-width: 38rem; gap: 1.65rem; }
     .nav-toggle { display: flex; }
     .nav-links {
@@ -1225,8 +1229,9 @@
     .section-intro { font-size: 0.92rem; margin-bottom: 1.45rem; }
     .hero-sub { font-size: 0.97rem; margin-bottom: 1.1rem; }
     .hero-actions > a { flex: 1 1 8rem; padding-inline: 0.55rem; }
-    .hero-reel-caption { padding: 1.5rem 0.7rem 0.7rem; }
-    .hero-reel-play { width: 2.3rem; height: 2.3rem; }
+    .hero-projects { aspect-ratio: 1.45; gap: 0.4rem; }
+    .hero-project-caption { font-size: 0.79rem; padding: 1.2rem 0.45rem 0.5rem; }
+    .hero-project-caption small { font-size: 0.68rem; }
 
     .cases-grid { gap: 1rem; }
     .case-card { padding: 1.1rem 0.85rem; }
@@ -1308,18 +1313,26 @@
         <a href="#gallery" class="hero-cta hero-cta-secondary">Смотреть работы</a>
       </div>
     </div>
-    <button class="hero-reel" type="button" aria-haspopup="dialog"
-            onclick="openModal('https://www.youtube.com/embed/z_GSW1XOC8g?autoplay=1&amp;playsinline=1', 'horizontal')">
-      <img src="media/thumbs/n392Wc3-760.jpg"
-           srcset="media/thumbs/n392Wc3-360.jpg 360w, media/thumbs/n392Wc3-760.jpg 760w"
-           sizes="(max-width: 680px) 90vw, (max-width: 820px) 608px, 48vw" alt="" fetchpriority="high">
-      <span class="hero-reel-caption">
-        <span class="hero-reel-play" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="9,5 20,12 9,19"/></svg>
-        </span>
-        Смотреть шоу-рил
-      </span>
-    </button>
+    <div class="hero-projects" role="group" aria-label="Избранные проекты">
+      <a class="hero-project hero-project-primary" href="#cyberzone">
+        <img src="media/thumbs/jtWvWik-360.jpg"
+             srcset="media/thumbs/jtWvWik-360.jpg 360w, media/thumbs/jtWvWik-760.jpg 760w"
+             sizes="(max-width: 600px) 48vw, 340px" fetchpriority="high" alt="">
+        <span class="hero-project-caption">CYBERZONE.LV<small>61,1 тыс. просмотров</small></span>
+      </a>
+      <a class="hero-project hero-project-reels" href="#creator-reels">
+        <img src="media/thumbs/z0WC0kf-360.jpg"
+             srcset="media/thumbs/z0WC0kf-360.jpg 360w, media/thumbs/z0WC0kf-760.jpg 760w"
+             sizes="(max-width: 600px) 48vw, 340px" decoding="async" alt="">
+        <span class="hero-project-caption">Reels для блогеров</span>
+      </a>
+      <a class="hero-project" href="#cadet-film">
+        <img src="media/thumbs/nKj8eBR-360.jpg"
+             srcset="media/thumbs/nKj8eBR-360.jpg 360w, media/thumbs/nKj8eBR-760.jpg 760w"
+             sizes="(max-width: 600px) 48vw, 340px" decoding="async" alt="">
+        <span class="hero-project-caption">Видеовизитка ППКУ</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1401,7 +1414,7 @@
       </div>
     </article>
 
-    <article class="case-card case-summary">
+    <article class="case-card case-summary" id="creator-reels">
       <div class="case-info">
         <h3 class="case-title">Reels и тизеры для блогеров</h3>
         <p class="case-client-lead">Василиса Кедрова и Алексей Guvmen</p>
@@ -1423,7 +1436,7 @@
       </button>
     </article>
 
-    <article class="case-card case-summary">
+    <article class="case-card case-summary" id="cadet-film">
       <div class="case-info">
         <h3 class="case-title">Видеовизитка команды ППКУ</h3>
         <p class="case-client-lead">Пермское президентское кадетское училище</p>
@@ -1680,15 +1693,6 @@
       client: "Концепт / Недвижимость"
     },
     {
-      embedUrl: "https://www.youtube.com/embed/z_GSW1XOC8g",
-      thumb: "media/thumbs/n392Wc3-760.jpg",
-      thumbSet: "media/thumbs/n392Wc3-360.jpg 360w, media/thumbs/n392Wc3-760.jpg 760w",
-      category: "promo",
-      format: "horizontal",
-      title: "Авторский шоурил / Motion & FX",
-      client: "Kiruxa_ae"
-    },
-    {
       embedUrl: "https://www.youtube.com/embed/IUwjCsRYMSU",
       thumb: "media/thumbs/owEuH1t-760.jpg",
       thumbSet: "media/thumbs/owEuH1t-360.jpg 360w, media/thumbs/owEuH1t-760.jpg 760w",
@@ -1831,6 +1835,15 @@
       format: "vertical",
       title: "Вирусный шортс / Юмор",
       client: "Концепт / Развлекательный"
+    },
+    {
+      embedUrl: "https://www.youtube.com/embed/z_GSW1XOC8g",
+      thumb: "media/thumbs/n392Wc3-760.jpg",
+      thumbSet: "media/thumbs/n392Wc3-360.jpg 360w, media/thumbs/n392Wc3-760.jpg 760w",
+      category: "promo",
+      format: "horizontal",
+      title: "Эдит «Я тренд»",
+      client: "Kiruxa_ae"
     }
   ];
 

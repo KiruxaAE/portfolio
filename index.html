@@ -6,7 +6,7 @@
 <title>Кирилл — Видеомонтаж &amp; Продюсирование удержания</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&amp;family=Oswald:wght@500..700&amp;display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,7 +21,8 @@
     --border: rgba(255,255,255,0.08);
     --border-hover: rgba(139,31,48,0.5);
     --container: 1200px;
-    --font-heading: 'Bebas Neue', 'Oswald', sans-serif;
+    --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
+    --font-body: 'Manrope', Arial, sans-serif;
   }
 
   /* SCROLLBAR */
@@ -61,10 +62,12 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.7;
   }
+
+  button { font-family: var(--font-body); }
 
   /* BACKGROUND GRID & GLOW */
   .page-bg {
@@ -482,9 +485,9 @@
   }
   .case-moment {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 0.65rem;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 0.65rem;
     padding: 0.53rem 0.65rem;
     border: 1px solid var(--border);
     border-radius: 5px;
@@ -499,11 +502,12 @@
   }
   .case-moment-time {
     color: #f090a0;
-    font-variant-numeric: tabular-nums;
-    font-size: 0.85rem;
-    padding-top: 0.08rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
-  .case-moment strong { display: block; font-size: 0.9rem; font-weight: 500; }
+  .case-moment strong { display: block; font-size: 0.9rem; font-weight: 700; }
   .case-moment-note { display: block; color: #d1d5db; font-size: 0.84rem; }
   .case-breakdown-links {
     display: flex;
@@ -556,14 +560,15 @@
   .case-title {
     font-family: var(--font-heading);
     font-size: clamp(2rem, 3.2vw, 2.7rem);
-    line-height: 1.1;
+    line-height: 1.16;
+    text-wrap: balance;
     letter-spacing: 0.02em;
     margin-bottom: 0.4rem;
     text-transform: uppercase;
   }
   .case-client-lead {
     font-size: 0.85rem;
-    color: var(--accent2);
+    color: #dc8291;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     font-weight: 500;
@@ -683,7 +688,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-body);
     transition: all 0.2s;
     border-radius: 2px;
   }
@@ -805,7 +810,7 @@
     background: transparent;
     border: none;
     color: var(--muted);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.82rem;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -897,6 +902,7 @@
   }
   .plan-price-block {
     margin: 1.4rem 0 0.75rem;
+    font-variant-numeric: tabular-nums;
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
@@ -1112,6 +1118,10 @@
   }
 
   /* RESPONSIVE */
+  @media (min-width: 961px) {
+    .plan-subtitle { min-height: 2lh; }
+  }
+
   @media (max-width: 960px) {
     .about-grid { grid-template-columns: 1fr; gap: 3rem; }
     .about-photo { max-width: 360px; margin: 0 auto; }

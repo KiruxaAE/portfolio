@@ -300,10 +300,18 @@
     margin: 0 auto 2.8rem;
     font-weight: 300;
   }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
   .hero-cta {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.7rem;
+    border: 1px solid transparent;
     background: var(--accent);
     color: #fff;
     text-decoration: none;
@@ -321,6 +329,18 @@
     box-shadow: 0 12px 28px -8px rgba(176,40,64,0.6);
   }
   .hero-cta svg { width: 14px; height: 14px; }
+  .hero-cta-secondary {
+    background: transparent;
+    border-color: rgba(240,237,232,0.35);
+  }
+  .hero-cta-secondary:hover {
+    background: var(--bg3);
+    box-shadow: none;
+  }
+  .hero-cta:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
 
   /* MARQUEE */
   .marquee-section {
@@ -456,6 +476,96 @@
     box-shadow: 0 20px 48px -16px rgba(0,0,0,0.7);
     transform: translateY(-3px);
   }
+  .case-breakdown {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas: "video info" "video moments";
+    align-items: start;
+    column-gap: clamp(1.5rem, 5vw, 4rem);
+    row-gap: 1.15rem;
+  }
+  .case-breakdown:hover { transform: none; }
+  .case-breakdown .case-info { grid-area: info; }
+  .case-breakdown .case-desc { margin-bottom: 0; }
+  .case-breakdown-video {
+    grid-area: video;
+    justify-self: center;
+    position: relative;
+    width: min(100%, 248px);
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--bg);
+  }
+  .case-breakdown-poster,
+  .case-breakdown-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .case-breakdown-poster { display: grid; place-items: center; }
+  .case-breakdown-poster[hidden] { display: none; }
+  .case-breakdown-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.82);
+  }
+  .case-breakdown-poster .gallery-play {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--accent);
+  }
+  .case-breakdown-poster:hover .gallery-play { background: var(--accent2); }
+  .case-breakdown-moments { grid-area: moments; min-width: 0; }
+  .case-breakdown-moments h4 {
+    margin-bottom: 0.6rem;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .case-breakdown-list {
+    display: grid;
+    gap: 0.4rem;
+    list-style: none;
+  }
+  .case-moment {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.65rem;
+    padding: 0.53rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .case-moment:hover,
+  .case-moment[aria-current="true"] {
+    background: rgba(139,31,48,0.18);
+    border-color: var(--accent2);
+  }
+  .case-moment-time {
+    color: #f090a0;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    padding-top: 0.08rem;
+  }
+  .case-moment strong { display: block; font-size: 0.9rem; font-weight: 500; }
+  .case-moment-note { display: block; color: #d1d5db; font-size: 0.84rem; }
+  .case-breakdown-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+  }
+  .case-breakdown-links a { color: #f090a0; text-underline-offset: 0.2em; }
+  .case-breakdown a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .case-breakdown .case-breakdown-poster:focus-visible { outline-offset: -3px; }
   .case-card.reverse .case-info { order: 2; }
   .case-card.reverse .case-media-side { order: 1; }
   .case-badge-row {
@@ -1137,6 +1247,12 @@
     .about-photo { max-width: 360px; margin: 0 auto; }
     .about-text h2 { text-align: center; }
     .case-card, .case-card.reverse { grid-template-columns: 1fr; gap: 2.4rem; padding: 2.2rem; }
+    .case-card.case-breakdown {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "info" "video" "moments";
+      gap: 1rem;
+    }
+    .case-breakdown-video { width: min(100%, 216px); }
     .case-card.reverse .case-info { order: 1; }
     .case-card.reverse .case-media-side { order: 2; }
     .approach-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1168,6 +1284,8 @@
     h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
     .section-intro { font-size: 0.92rem; margin-bottom: 2.4rem; }
     .hero-sub { font-size: 1rem; margin-bottom: 2rem; }
+    .hero-actions { flex-direction: column; max-width: 20rem; margin-inline: auto; }
+    .hero-cta { padding-inline: 1rem; }
     .hero-chips { padding: 0.35rem 0.9rem; gap: 0.5rem; }
     .about-photo { max-width: 280px; }
     .about-stats { gap: 0.6rem; }
@@ -1270,10 +1388,13 @@
       <em class="hero-line hero-line-3">цепляет</em>
     </h1>
     <p class="hero-sub">Удержание внимания, динамика и хуки для экспертов и брендов. Превращаю просмотры в подписчиков и заявки.</p>
-    <a href="#pricing" class="hero-cta">
-      Посмотреть форматы работы
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-    </a>
+    <div class="hero-actions">
+      <a href="#gallery" class="hero-cta">Смотреть работы</a>
+      <a href="#pricing" class="hero-cta hero-cta-secondary">
+        Посмотреть форматы работы
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1297,42 +1418,6 @@
   </div>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="about-grid">
-    <div class="about-photo">
-      <img src="photo.jpeg" alt="Кирилл — видеомонтажёр" onerror="this.style.display='none'">
-    </div>
-    <div class="about-text">
-      <p class="section-label">Обо мне</p>
-      <h2>Привет, я Кирилл</h2>
-      <p>Видеомонтажёр и специалист по удержанию внимания в вертикальном и YouTube-контенте</p>
-      <p>Работаю как видео-партнёр: анализирую ваш контент, помогаю выстроить индивидуальный стиль и подачу, делаю так, чтобы ролики досматривали до конца</p>
-      <p>Каждый проект для меня — это выстроенное управление вниманием, рост досмотров и системное развитие вашего бренда</p>
-      <div class="skills-row">
-        <span class="skill-tag">Premiere Pro</span>
-        <span class="skill-tag">After Effects</span>
-        <span class="skill-tag">Sound Design</span>
-        <span class="skill-tag">Режиссура съёмки</span>
-      </div>
-      <div class="about-stats">
-        <div class="stat-item">
-          <span class="stat-num" data-target="20"><span class="count">0</span><span class="stat-accent">+</span></span>
-          <span class="stat-label">Проектов</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="2"><span class="count">0</span><span class="stat-accent">M+</span></span>
-          <span class="stat-label">Аудитория</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="100"><span class="count">0</span><span class="stat-accent">%</span></span>
-          <span class="stat-label">В срок</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CASES -->
 <section id="cases">
   <p class="section-label">Флагманские проекты</p>
@@ -1341,7 +1426,55 @@
 
   <div class="cases-grid">
 
-    <!-- КЕЙС 1: БЛОГЕРЫ-МИЛЛИОННИКИ -->
+    <!-- CYBERZONE.LV -->
+    <article class="case-card case-breakdown" id="cyberzone" aria-labelledby="cyberzoneTitle"
+             data-video-src="https://www.youtube.com/embed/Vvia1_GFVOA">
+      <div class="case-info">
+        <div class="case-badge-row">
+          <span class="case-badge highlight">61,1 тыс. просмотров на двух роликах</span>
+        </div>
+        <h3 class="case-title" id="cyberzoneTitle">CYBERZONE.LV · Приглашение на турнир</h3>
+        <p class="case-desc">Придумал сценарий, подготовил ТЗ по свету, ракурсу и подаче, смонтировал ролик с графикой. Приглашение набрало 35,8 тыс. просмотров, ролик после турнира — 25,3 тыс.</p>
+      </div>
+      <div class="case-breakdown-video" id="cyberzoneVideo">
+        <a class="case-breakdown-poster" href="https://www.youtube.com/watch?v=Vvia1_GFVOA" data-start="0"
+           aria-label="Смотреть приглашение на турнир">
+          <img src="https://i.imgur.com/jtWvWik.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="gallery-play" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </span>
+        </a>
+      </div>
+      <div class="case-breakdown-moments">
+        <h4>Разбор монтажа</h4>
+        <ul class="case-breakdown-list">
+          <li>
+            <a class="case-moment" href="https://www.youtube.com/watch?v=Vvia1_GFVOA" data-start="0">
+              <span class="case-moment-time">0:00</span>
+              <span><strong>Первый кадр</strong><span class="case-moment-note">Спикер, логотип клуба и адрес сразу в кадре: понятно, кто зовёт и куда.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="case-moment" href="https://www.youtube.com/watch?v=Vvia1_GFVOA&amp;t=11s" data-start="11">
+              <span class="case-moment-time">0:11</span>
+              <span><strong>Графика в такт речи</strong><span class="case-moment-note">На словах про Sim Racing добавил цветной титр и видеовставку, чтобы показать, о чём говорит спикер.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="case-moment" href="https://www.youtube.com/watch?v=Vvia1_GFVOA&amp;t=30s" data-start="30">
+              <span class="case-moment-time">0:30</span>
+              <span><strong>Призыв к регистрации</strong><span class="case-moment-note">В финале показал сайт клуба рядом с приглашением записаться.</span></span>
+            </a>
+          </li>
+        </ul>
+        <p class="case-breakdown-links">
+          <a href="https://www.youtube.com/watch?v=Vvia1_GFVOA" target="_blank" rel="noopener">Открыть на YouTube</a>
+          <a href="https://www.youtube.com/watch?v=UAllf46uX8A" target="_blank" rel="noopener">Ролик после турнира</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- БЛОГЕРЫ-МИЛЛИОННИКИ -->
     <div class="case-card">
       <div class="case-info">
         <div class="case-badge-row">
@@ -1381,53 +1514,6 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
             </div>
             <span class="case-preview-label">Тизер · Алексей Guvmen</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- КЕЙС 2: CYBERZONE.LV -->
-    <div class="case-card reverse">
-      <div class="case-info">
-        <div class="case-badge-row">
-          <span class="case-badge highlight">60 000+ Просмотров</span>
-          <span class="case-badge">35.8K и 25.3K охваты</span>
-          <span class="case-badge">Сценарий + Режиссура</span>
-          <span class="case-badge">Видео под ключ</span>
-        </div>
-        <h3 class="case-title">CYBERZONE.LV — Видеопродакшн для бизнеса</h3>
-        <p class="case-client-lead">Сеть компьютерных клубов CYBERZONE</p>
-        <p class="case-desc">Комплексный проект с полным авторским продакшном. Я разработал вирусные концепции и сценарии, сформировал детальное ТЗ для съёмки и координировал процесс: объяснял, как выставить свет, ракурс и подачу. Результат — ролики собрали более 60 000 просмотров (35.8K и 25.3K) и обеспечили прямую конверсию в гостей клуба.</p>
-        <ul class="case-highlights">
-          <li><strong>Твердые цифры:</strong> вирусный ролик приглашения на турнир набрал <strong>35.8K</strong> просмотров, а ролик о том, как прошёл турнир — <strong>25.3K</strong>.</li>
-          <li><strong>Креатив и сценарий:</strong> разработка идеи и создание вирусного хука, которые привели к таким цифрам</li>
-          <li><strong>Постановка съёмки:</strong> режиссура ракурсов, динамика движений и подача спикера</li>
-          <li><strong>Атмосферный монтаж:</strong> цепляющий стиль монтажа, спецаильно подобранный под тематику в ролике</li>
-        </ul>
-        <div class="case-action-btns">
-          <button class="case-play-btn" onclick="openModal('https://www.youtube.com/embed/Vvia1_GFVOA', 'vertical')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            Смотреть ролик (35.8K просмотров)
-          </button>
-        </div>
-      </div>
-      <div class="case-media-side">
-        <div class="case-preview-card vertical" onclick="openModal('https://www.youtube.com/embed/Vvia1_GFVOA', 'vertical')">
-          <img src="https://i.imgur.com/jtWvWik.jpeg" alt="CYBERZONE.LV Турнир CS2 (35.8K просмотров)">
-          <div class="case-preview-overlay">
-            <div class="gallery-play">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            </div>
-            <span class="case-preview-label" style="background: rgba(139,31,48,0.88); font-weight: 500;">▶ 35.8K просмотров</span>
-          </div>
-        </div>
-        <div class="case-preview-card vertical" onclick="openModal('https://www.youtube.com/embed/UAllf46uX8A', 'vertical')">
-          <img src="https://i.imgur.com/NhLBW0r.png" alt="CYBERZONE.LV Опрос CS2 (25.3K просмотров)">
-          <div class="case-preview-overlay">
-            <div class="gallery-play">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            </div>
-            <span class="case-preview-label" style="background: rgba(139,31,48,0.88); font-weight: 500;">▶ 25.3K просмотров</span>
           </div>
         </div>
       </div>
@@ -1478,6 +1564,42 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-photo">
+      <img src="photo.jpeg" alt="Кирилл — видеомонтажёр" onerror="this.style.display='none'">
+    </div>
+    <div class="about-text">
+      <p class="section-label">Обо мне</p>
+      <h2>Привет, я Кирилл</h2>
+      <p>Видеомонтажёр и специалист по удержанию внимания в вертикальном и YouTube-контенте</p>
+      <p>Работаю как видео-партнёр: анализирую ваш контент, помогаю выстроить индивидуальный стиль и подачу, делаю так, чтобы ролики досматривали до конца</p>
+      <p>Каждый проект для меня — это выстроенное управление вниманием, рост досмотров и системное развитие вашего бренда</p>
+      <div class="skills-row">
+        <span class="skill-tag">Premiere Pro</span>
+        <span class="skill-tag">After Effects</span>
+        <span class="skill-tag">Sound Design</span>
+        <span class="skill-tag">Режиссура съёмки</span>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="20"><span class="count">0</span><span class="stat-accent">+</span></span>
+          <span class="stat-label">Проектов</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="2"><span class="count">0</span><span class="stat-accent">M+</span></span>
+          <span class="stat-label">Аудитория</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="100"><span class="count">0</span><span class="stat-accent">%</span></span>
+          <span class="stat-label">В срок</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1961,6 +2083,40 @@
           totalEl.classList.add('single-mode');
         }
       });
+    });
+  });
+
+  const cyberzoneCase = document.getElementById('cyberzone');
+  const cyberzoneVideo = document.getElementById('cyberzoneVideo');
+  const cyberzonePoster = cyberzoneCase.querySelector('.case-breakdown-poster');
+  const cyberzoneMoments = cyberzoneCase.querySelectorAll('.case-moment');
+  const cyberzonePlayer = document.createElement('iframe');
+  cyberzonePlayer.title = 'CYBERZONE.LV: приглашение на турнир';
+  cyberzonePlayer.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+  cyberzonePlayer.allowFullscreen = true;
+
+  cyberzoneCase.querySelectorAll('a[data-start]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const url = new URL(cyberzoneCase.dataset.videoSrc);
+      url.search = new URLSearchParams({ start: link.dataset.start, autoplay: '1', playsinline: '1' });
+      cyberzonePlayer.src = url.href;
+
+      const openedFromPoster = link === cyberzonePoster;
+      cyberzonePoster.hidden = true;
+      if (!cyberzonePlayer.isConnected) cyberzoneVideo.append(cyberzonePlayer);
+      cyberzoneMoments.forEach(moment => {
+        if (moment.dataset.start === link.dataset.start) {
+          moment.setAttribute('aria-current', 'true');
+        } else {
+          moment.removeAttribute('aria-current');
+        }
+      });
+
+      if (openedFromPoster) cyberzonePlayer.focus({ preventScroll: true });
+      cyberzoneVideo.scrollIntoView({ block: 'nearest' });
     });
   });
 

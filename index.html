@@ -291,17 +291,6 @@
     overflow: hidden;
     background: radial-gradient(ellipse at 75% 35%, #321b28, #0b0b0d 68%);
   }
-  .hero-stage::before {
-    content: "";
-    position: absolute;
-    inset: -2rem;
-    pointer-events: none;
-    opacity: 0;
-    background: var(--hero-portrait-backdrop, none) center 36% / cover no-repeat;
-    filter: blur(25px) brightness(0.61) saturate(0.84);
-    transition: opacity 0.22s ease;
-  }
-  .hero-stage.is-previewing.is-vertical::before { opacity: 1; }
   .hero-stage::after {
     content: "";
     position: absolute;
@@ -316,20 +305,16 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
     transition: opacity 0.22s ease;
   }
-  .hero-stage-default {
-    object-fit: contain;
-    object-position: 79% center;
-    padding: 4.5rem 2vw 5rem;
-  }
+  .hero-stage-default { object-position: 65% 40%; }
   .hero-preview {
-    object-fit: cover;
-    object-position: 54% 36%;
+    object-position: var(--hero-preview-position, 54% 36%);
     opacity: 0;
   }
   .hero-stage.is-previewing .hero-stage-default { opacity: 0; }
-  .hero-stage.is-previewing:not(.is-vertical) .hero-preview { opacity: 1; }
+  .hero-stage.is-previewing .hero-preview { opacity: 1; }
   .hero-preview-caption {
     position: absolute;
     z-index: 1;
@@ -395,7 +380,7 @@
     font-weight: 600;
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-stage::before, .hero-stage-default, .hero-preview { transition: none; }
+    .hero-stage-default, .hero-preview { transition: none; }
   }
 
   /* SKILLS STRIP */
@@ -637,6 +622,23 @@
   .case-summary .case-desc { margin-bottom: 0.75rem; }
   .case-summary .case-preview-card { padding: 0; justify-self: center; }
   .case-summary .case-preview-card.vertical { width: min(100%, 230px); }
+  .creator-audiences {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0.8rem 1.4rem;
+    margin: 1.15rem 0;
+  }
+  .creator-audiences > div {
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+  }
+  .creator-audiences dt { color: var(--text); font-weight: 600; }
+  .creator-audiences dd {
+    margin: 0.15rem 0 0;
+    color: #dc8291;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
   .case-extra-video {
     border: 0;
     background: none;
@@ -1264,7 +1266,7 @@
     .hero-content { width: 100%; padding: 0 0 1.45rem; }
     .hero-stage { position: relative; inset: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
     .hero-stage::after { background: linear-gradient(0deg, rgba(11,11,13,0.55), transparent 38%); }
-    .hero-stage-default { object-position: 70% center; padding: 0; }
+    .hero-stage-default { object-position: center; }
     .hero-preview-caption { left: 0.65rem; right: auto; bottom: 0.65rem; }
     .nav-toggle { display: flex; }
     .nav-links {
@@ -1386,7 +1388,7 @@
   <div class="hero-layout">
     <div class="hero-content">
       <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span>Открыт для проектов</p>
-      <h1 id="heroTitle">Монтаж <span class="hero-formats">для Reels и YouTube</span></h1>
+      <h1 id="heroTitle">Монтаж <span class="hero-formats">Reels, YouTube и ИИ</span></h1>
       <p class="hero-sub">Я Кирилл. Помогаю придумать хук, подготовить съёмку и собрать ролик под вашу подачу.</p>
       <div class="hero-actions">
         <a href="https://t.me/Kiruxa_ae" class="hero-cta" target="_blank" rel="noopener">Обсудить проект</a>
@@ -1394,9 +1396,9 @@
       </div>
     </div>
     <div class="hero-stage" id="heroStage">
-      <img class="hero-stage-default" src="media/thumbs/photo-760.jpg"
-           srcset="media/thumbs/photo-360.jpg 360w, media/thumbs/photo-760.jpg 760w"
-           sizes="(max-width: 820px) 55vw, 520px" alt="" fetchpriority="high">
+      <img class="hero-stage-default" src="media/thumbs/workbench-1280.jpg"
+           srcset="media/thumbs/workbench-640.jpg 640w, media/thumbs/workbench-1280.jpg 1280w"
+           sizes="(max-width: 820px) 90vw, 72vw" width="1280" height="720" alt="" fetchpriority="high">
       <img class="hero-preview" alt="" decoding="async">
       <div class="hero-preview-caption" hidden>
         <small></small>
@@ -1410,13 +1412,13 @@
        data-title="Кидала на полтора ляма" data-caption="ИИ-сериал · 2 серии">
       Кидала на полтора ляма<small>ИИ-сериал · 2 серии</small>
     </a>
-    <a class="hero-project" href="#cyberzone" data-preview="media/thumbs/jtWvWik-760.jpg" data-format="vertical"
+    <a class="hero-project" href="#cyberzone" data-preview="media/thumbs/jtWvWik-760.jpg" data-position="50% 20%"
        data-title="CYBERZONE.LV" data-caption="61,1 тыс. просмотров">
       CYBERZONE.LV<small>61,1 тыс. просмотров</small>
     </a>
-    <a class="hero-project" href="#creator-reels" data-preview="media/thumbs/z0WC0kf-760.jpg" data-format="vertical"
+    <a class="hero-project" href="#creator-reels" data-preview="media/thumbs/z0WC0kf-760.jpg" data-position="50% 53%"
        data-title="Reels для блогеров" data-caption="Василиса Кедрова и Алексей Guvmen">
-      Reels для блогеров<small>Монтаж и саунд-дизайн</small>
+      Reels для блогеров<small>Авторы-миллионники</small>
     </a>
     <a class="hero-project" href="#cadet-film" data-preview="media/thumbs/nKj8eBR-760.jpg"
        data-title="Видеовизитка ППКУ" data-caption="1-е место · МБКБ 2026">
@@ -1530,16 +1532,21 @@
       </button>
     </article>
 
-    <article class="case-card case-summary" id="creator-reels">
+    <article class="case-card case-summary" id="creator-reels" aria-labelledby="creator-reels-title">
       <div class="case-info">
-        <h3 class="case-title">Reels и тизеры для блогеров</h3>
-        <p class="case-client-lead">Василиса Кедрова и Алексей Guvmen</p>
-        <p class="case-desc">Смонтировал короткие ролики для авторов с аудиторией от 2 млн подписчиков. Подобрал ритм, музыку и звуковые акценты под каждый формат.</p>
-        <details class="compact-details case-extra">
-          <summary>О проекте</summary>
-          <p>В Reels Василисы убрал смысловые паузы и собрал динамику вокруг хука. Для Алексея сделал горизонтальный промо-тизер.</p>
-          <button type="button" class="case-extra-video" onclick="openModal('https://www.youtube.com/embed/0_jiiW8jitY', 'horizontal')">Смотреть тизер Алексея</button>
-        </details>
+        <h3 class="case-title" id="creator-reels-title">Монтаж для блогеров-миллионников</h3>
+        <dl class="creator-audiences">
+          <div>
+            <dt>Василиса Кедрова</dt>
+            <dd>2+ млн подписчиков</dd>
+          </div>
+          <div>
+            <dt>Алексей Guvmen</dt>
+            <dd>2,5+ млн подписчиков</dd>
+          </div>
+        </dl>
+        <p class="case-desc">Василиса доверила мне монтаж Reels «Квартира SIXSEVEN». Подтянул темп вокруг первого кадра и расставил звуковые акценты. Для Алексея смонтировал горизонтальный промо-тизер.</p>
+        <button type="button" class="case-extra-video" aria-haspopup="dialog" onclick="openModal('https://www.youtube.com/embed/0_jiiW8jitY', 'horizontal')">Смотреть тизер Алексея</button>
       </div>
       <button type="button" class="case-preview-card vertical" onclick="openModal('https://www.youtube.com/embed/7FqWDmHaOx4', 'vertical')">
         <img src="media/thumbs/z0WC0kf-760.jpg" srcset="media/thumbs/z0WC0kf-360.jpg 360w, media/thumbs/z0WC0kf-760.jpg 760w" sizes="(max-width: 960px) 210px, 230px" alt="" loading="lazy" decoding="async">
@@ -1819,13 +1826,8 @@
     image.src = next.dataset.preview;
     image.decode().then(() => {
       if (requestedCase !== next) return;
-      const isVertical = next.dataset.format === 'vertical';
-      heroStage.classList.toggle('is-vertical', isVertical);
-      if (isVertical) {
-        heroStage.style.setProperty('--hero-portrait-backdrop', `url("${image.src}")`);
-      } else {
-        heroPreview.src = image.src;
-      }
+      heroPreview.src = image.src;
+      heroPreview.style.setProperty('--hero-preview-position', next.dataset.position || '54% 36%');
       heroCaption.querySelector('small').textContent = next.dataset.caption;
       heroCaption.querySelector('strong').textContent = next.dataset.title;
       heroCaseLink.href = next.href;

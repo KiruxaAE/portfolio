@@ -544,11 +544,18 @@
   .case-breakdown:hover { transform: none; }
   .case-breakdown .case-info { grid-area: info; }
   .case-breakdown .case-desc { margin-bottom: 0; }
-  .case-breakdown-video {
+  .case-breakdown-media {
     grid-area: video;
     justify-self: center;
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
     width: min(100%, 248px);
+  }
+  .case-breakdown-video {
+    position: relative;
+    width: 100%;
     aspect-ratio: 9 / 16;
     overflow: hidden;
     border-radius: 8px;
@@ -1202,18 +1209,19 @@
   }
   .modal-overlay.open { display: flex; }
   .modal-inner {
-    position: relative;
+    --modal-video-height: min(78vh, calc(100vh - 9rem));
     width: 100%;
     max-width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 0.5rem;
+  }
+  @supports (height: 100dvh) {
+    .modal-inner { --modal-video-height: min(78dvh, calc(100dvh - 9rem)); }
   }
   .modal-close {
-    position: absolute;
-    top: -2.2rem;
-    right: 0;
+    align-self: flex-end;
     background: none;
     border: none;
     color: var(--muted);
@@ -1227,7 +1235,7 @@
   .modal-close:hover { color: var(--text); }
   .modal-video {
     width: 100%;
-    max-width: min(440px, 92vw, calc(78vh * 9 / 16));
+    max-width: min(440px, 92vw, calc(var(--modal-video-height) * 9 / 16));
     aspect-ratio: 9/16;
     border: 1px solid var(--border);
     background: var(--bg);
@@ -1237,7 +1245,7 @@
   }
   .modal-video.horizontal {
     width: 100%;
-    max-width: min(960px, 94vw, calc(78vh * 16 / 9));
+    max-width: min(960px, 94vw, calc(var(--modal-video-height) * 16 / 9));
     aspect-ratio: 16/9;
   }
   .modal-video iframe {
@@ -1246,6 +1254,21 @@
     border: none;
     display: block;
   }
+  .video-watch-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: #f090a0;
+    font-size: 0.85rem;
+    text-align: center;
+    text-underline-offset: 0.2em;
+  }
+  .video-watch-link[hidden] { display: none; }
+  .video-watch-link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
   /* RESPONSIVE */
   @media (min-width: 961px) {
@@ -1262,7 +1285,7 @@
       grid-template-areas: "info" "video" "moments";
       gap: 1rem;
     }
-    .case-breakdown-video { width: min(100%, 216px); }
+    .case-breakdown-media { width: min(100%, 216px); }
     .case-summary .case-preview-card.vertical { width: min(100%, 210px); }
     .case-summary .case-preview-card.horizontal { max-width: 600px; }
     .pricing-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -1330,7 +1353,7 @@
     .case-client-lead { margin-bottom: 0.55rem; }
     .case-desc { font-size: 0.9rem; line-height: 1.55; }
     .case-badge-row { margin-bottom: 0.6rem; }
-    .case-breakdown-video { width: min(100%, 196px); }
+    .case-breakdown-media { width: min(100%, 196px); }
     .case-summary .case-preview-card.vertical { width: min(100%, 162px); }
 
     .about-grid { gap: 0.9rem; }
@@ -1476,14 +1499,18 @@
         <h3 class="case-title" id="cyberzoneTitle">CYBERZONE.LV · Приглашение на турнир</h3>
         <p class="case-desc">Придумал сценарий, подготовил ТЗ по свету, ракурсу и подаче, смонтировал ролик с графикой. Приглашение набрало 35,8 тыс. просмотров, ролик после турнира — 25,3 тыс.</p>
       </div>
-      <div class="case-breakdown-video" id="cyberzoneVideo">
-        <a class="case-breakdown-poster" href="https://www.youtube.com/watch?v=Vvia1_GFVOA" data-start="0"
-           aria-label="Смотреть приглашение на турнир">
-          <img src="media/thumbs/jtWvWik-760.jpg" srcset="media/thumbs/jtWvWik-360.jpg 360w, media/thumbs/jtWvWik-760.jpg 760w" sizes="(max-width: 960px) 216px, 248px" alt="" loading="lazy" decoding="async">
-          <span class="gallery-play" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
-          </span>
-        </a>
+      <div class="case-breakdown-media" id="cyberzoneMedia">
+        <div class="case-breakdown-video" id="cyberzoneVideo">
+          <a class="case-breakdown-poster" href="https://www.youtube.com/watch?v=Vvia1_GFVOA" data-start="0"
+             aria-label="Смотреть приглашение на турнир">
+            <img src="media/thumbs/jtWvWik-760.jpg" srcset="media/thumbs/jtWvWik-360.jpg 360w, media/thumbs/jtWvWik-760.jpg 760w" sizes="(max-width: 960px) 216px, 248px" alt="" loading="lazy" decoding="async">
+            <span class="gallery-play" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            </span>
+          </a>
+        </div>
+        <a class="video-watch-link" id="cyberzoneWatchLink" href="https://www.youtube.com/watch?v=Vvia1_GFVOA"
+           target="_blank" rel="noopener" hidden>Открыть на YouTube</a>
       </div>
       <div class="case-breakdown-moments">
         <h4>Разбор монтажа</h4>
@@ -1508,7 +1535,6 @@
           </li>
         </ul>
         <p class="case-breakdown-links">
-          <a href="https://www.youtube.com/watch?v=Vvia1_GFVOA" target="_blank" rel="noopener">Открыть на YouTube</a>
           <a href="https://www.youtube.com/watch?v=UAllf46uX8A" target="_blank" rel="noopener">Ролик после турнира</a>
         </p>
       </div>
@@ -1655,6 +1681,7 @@
   <div class="modal-inner" role="dialog" aria-modal="true" aria-label="Просмотр видео">
     <button type="button" class="modal-close" id="modalClose">✕ Закрыть</button>
     <div class="modal-video" id="modalVideo"></div>
+    <a class="video-watch-link" id="modalWatchLink" target="_blank" rel="noopener">Открыть на YouTube</a>
   </div>
 </div>
 
@@ -2204,6 +2231,8 @@
 
   const cyberzoneCase = document.getElementById('cyberzone');
   const cyberzoneVideo = document.getElementById('cyberzoneVideo');
+  const cyberzoneMedia = document.getElementById('cyberzoneMedia');
+  const cyberzoneWatchLink = document.getElementById('cyberzoneWatchLink');
   const cyberzonePoster = cyberzoneCase.querySelector('.case-breakdown-poster');
   const cyberzoneMoments = cyberzoneCase.querySelectorAll('.case-moment');
   const cyberzonePlayer = document.createElement('iframe');
@@ -2223,6 +2252,8 @@
       const openedFromPoster = link === cyberzonePoster;
       cyberzonePoster.hidden = true;
       if (!cyberzonePlayer.isConnected) cyberzoneVideo.append(cyberzonePlayer);
+      cyberzoneWatchLink.href = link.href;
+      cyberzoneWatchLink.hidden = false;
       cyberzoneMoments.forEach(moment => {
         if (moment.dataset.start === link.dataset.start) {
           moment.setAttribute('aria-current', 'true');
@@ -2232,12 +2263,13 @@
       });
 
       if (openedFromPoster) cyberzonePlayer.focus({ preventScroll: true });
-      cyberzoneVideo.scrollIntoView({ block: 'nearest' });
+      cyberzoneMedia.scrollIntoView({ block: 'nearest' });
     });
   });
 
   const modalOverlay = document.getElementById('modalOverlay');
   const modalClose = document.getElementById('modalClose');
+  const modalWatchLink = document.getElementById('modalWatchLink');
   let modalTrigger;
 
   function openModal(embedUrl, format) {
@@ -2248,6 +2280,8 @@
     modal.className = 'modal-video' + (isHorizontal ? ' horizontal' : '');
     inner.style.maxWidth = isHorizontal ? 'min(960px, 94vw)' : 'min(440px, 92vw)';
     modal.innerHTML = `<iframe title="Видео из портфолио" src="${embedUrl}" allowfullscreen allow="autoplay"></iframe>`;
+    const videoId = new URL(embedUrl).pathname.split('/').pop();
+    modalWatchLink.href = `https://www.youtube.com/watch?v=${videoId}`;
     modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     modalClose.focus();

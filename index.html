@@ -291,6 +291,17 @@
     overflow: hidden;
     background: radial-gradient(ellipse at 75% 35%, #321b28, #0b0b0d 68%);
   }
+  .hero-stage::before {
+    content: "";
+    position: absolute;
+    inset: -2rem;
+    pointer-events: none;
+    opacity: 0;
+    background: var(--hero-portrait-backdrop, none) center 36% / cover no-repeat;
+    filter: blur(25px) brightness(0.61) saturate(0.84);
+    transition: opacity 0.22s ease;
+  }
+  .hero-stage.is-previewing.is-vertical::before { opacity: 1; }
   .hero-stage::after {
     content: "";
     position: absolute;
@@ -320,9 +331,15 @@
   .hero-stage.is-previewing .hero-stage-default { opacity: 0; }
   .hero-stage.is-previewing .hero-preview { opacity: 1; }
   .hero-stage.is-vertical .hero-preview {
+    inset: 12% max(10vw, calc((100% - 1120px) / 2)) auto auto;
+    width: auto;
+    height: min(56%, 32rem);
+    max-width: 62%;
     object-fit: contain;
-    object-position: 80% center;
-    padding: 4.5rem 2vw 5.2rem;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    background: #141215;
+    box-shadow: 0 16px 55px rgba(0,0,0,0.48);
   }
   .hero-preview-caption {
     position: absolute;
@@ -389,7 +406,7 @@
     font-weight: 600;
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-stage-default, .hero-preview { transition: none; }
+    .hero-stage::before, .hero-stage-default, .hero-preview { transition: none; }
   }
 
   /* SKILLS STRIP */
@@ -1259,7 +1276,12 @@
     .hero-stage { position: relative; inset: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
     .hero-stage::after { background: linear-gradient(0deg, rgba(11,11,13,0.55), transparent 38%); }
     .hero-stage-default { object-position: 70% center; padding: 0; }
-    .hero-stage.is-vertical .hero-preview { object-position: 78% center; padding: 0; }
+    .hero-stage.is-vertical .hero-preview {
+      inset: 4% 0.55rem auto auto;
+      height: 92%;
+      max-width: 47%;
+      border-radius: 5px;
+    }
     .hero-preview-caption { left: 0.65rem; right: auto; bottom: 0.65rem; }
     .nav-toggle { display: flex; }
     .nav-links {
@@ -1815,7 +1837,9 @@
     image.decode().then(() => {
       if (requestedCase !== next) return;
       heroPreview.src = image.src;
-      heroStage.classList.toggle('is-vertical', next.dataset.format === 'vertical');
+      const isVertical = next.dataset.format === 'vertical';
+      heroStage.classList.toggle('is-vertical', isVertical);
+      if (isVertical) heroStage.style.setProperty('--hero-portrait-backdrop', `url("${image.src}")`);
       heroCaption.querySelector('small').textContent = next.dataset.caption;
       heroCaption.querySelector('strong').textContent = next.dataset.title;
       heroCaseLink.href = next.href;

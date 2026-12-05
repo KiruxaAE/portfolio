@@ -329,18 +329,7 @@
     opacity: 0;
   }
   .hero-stage.is-previewing .hero-stage-default { opacity: 0; }
-  .hero-stage.is-previewing .hero-preview { opacity: 1; }
-  .hero-stage.is-vertical .hero-preview {
-    inset: 12% max(10vw, calc((100% - 1120px) / 2)) auto auto;
-    width: auto;
-    height: min(56%, 32rem);
-    max-width: 62%;
-    object-fit: contain;
-    border: 1px solid rgba(255,255,255,0.28);
-    border-radius: 8px;
-    background: #141215;
-    box-shadow: 0 16px 55px rgba(0,0,0,0.48);
-  }
+  .hero-stage.is-previewing:not(.is-vertical) .hero-preview { opacity: 1; }
   .hero-preview-caption {
     position: absolute;
     z-index: 1;
@@ -1276,12 +1265,6 @@
     .hero-stage { position: relative; inset: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
     .hero-stage::after { background: linear-gradient(0deg, rgba(11,11,13,0.55), transparent 38%); }
     .hero-stage-default { object-position: 70% center; padding: 0; }
-    .hero-stage.is-vertical .hero-preview {
-      inset: 4% 0.55rem auto auto;
-      height: 92%;
-      max-width: 47%;
-      border-radius: 5px;
-    }
     .hero-preview-caption { left: 0.65rem; right: auto; bottom: 0.65rem; }
     .nav-toggle { display: flex; }
     .nav-links {
@@ -1836,10 +1819,13 @@
     image.src = next.dataset.preview;
     image.decode().then(() => {
       if (requestedCase !== next) return;
-      heroPreview.src = image.src;
       const isVertical = next.dataset.format === 'vertical';
       heroStage.classList.toggle('is-vertical', isVertical);
-      if (isVertical) heroStage.style.setProperty('--hero-portrait-backdrop', `url("${image.src}")`);
+      if (isVertical) {
+        heroStage.style.setProperty('--hero-portrait-backdrop', `url("${image.src}")`);
+      } else {
+        heroPreview.src = image.src;
+      }
       heroCaption.querySelector('small').textContent = next.dataset.caption;
       heroCaption.querySelector('strong').textContent = next.dataset.title;
       heroCaseLink.href = next.href;

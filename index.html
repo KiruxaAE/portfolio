@@ -622,6 +622,15 @@
   .case-summary .case-desc { margin-bottom: 0.75rem; }
   .case-summary .case-preview-card { padding: 0; justify-self: center; }
   .case-summary .case-preview-card.vertical { width: min(100%, 230px); }
+  #creator-reels .case-preview-overlay {
+    justify-content: flex-end;
+    background: linear-gradient(transparent 62%, rgba(0,0,0,0.7));
+  }
+  #creator-reels .case-preview-overlay .gallery-play {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+  }
   .creator-audiences {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
@@ -1545,10 +1554,10 @@
             <dd>2,5+ млн подписчиков</dd>
           </div>
         </dl>
-        <p class="case-desc">Василиса доверила мне монтаж Reels «Квартира SIXSEVEN». Подтянул темп вокруг первого кадра и расставил звуковые акценты. Для Алексея смонтировал горизонтальный промо-тизер.</p>
+        <p class="case-desc">Василиса доверила мне монтаж Reels «Квартира SIX SEVEN». Убрал паузы, выстроил темп вокруг хука и добавил звуковые акценты. Для Алексея смонтировал горизонтальный промо-тизер.</p>
         <button type="button" class="case-extra-video" aria-haspopup="dialog" onclick="openModal('https://www.youtube.com/embed/0_jiiW8jitY', 'horizontal')">Смотреть тизер Алексея</button>
       </div>
-      <button type="button" class="case-preview-card vertical" onclick="openModal('https://www.youtube.com/embed/7FqWDmHaOx4', 'vertical')">
+      <button type="button" class="case-preview-card vertical" aria-haspopup="dialog" onclick="openModal('https://www.youtube.com/embed/7FqWDmHaOx4', 'vertical')">
         <img src="media/thumbs/z0WC0kf-760.jpg" srcset="media/thumbs/z0WC0kf-360.jpg 360w, media/thumbs/z0WC0kf-760.jpg 760w" sizes="(max-width: 960px) 210px, 230px" alt="" loading="lazy" decoding="async">
         <span class="case-preview-overlay">
           <span class="gallery-play" aria-hidden="true">

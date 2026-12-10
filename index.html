@@ -1430,6 +1430,42 @@
     .footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
   }
 
+  .analytics-notice {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 180;
+    width: min(390px, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: 1rem;
+    color: var(--text);
+    background: var(--bg2);
+    border: 1px solid #55454b;
+    border-radius: 6px;
+  }
+  .analytics-notice p { margin: 0.4rem 0 0.75rem; font-size: 0.9rem; }
+  .analytics-choice { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .analytics-choice button {
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    background: var(--bg3);
+    color: var(--text);
+    border: 1px solid #68585f;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  #analytics-preferences {
+    background: none;
+    border: 0;
+    color: #f090a0;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -1469,7 +1505,7 @@
       <h1 id="heroTitle">Монтаж <span class="hero-formats">Reels, YouTube и ИИ</span></h1>
       <p class="hero-sub">Я Кирилл. Помогаю придумать хук, подготовить съёмку и собрать ролик под вашу подачу.</p>
       <div class="hero-actions">
-        <a href="https://t.me/Kiruxa_ae" class="hero-cta" target="_blank" rel="noopener">Обсудить проект</a>
+        <a href="https://t.me/Kiruxa_ae" class="hero-cta" data-analytics-contact="discuss" target="_blank" rel="noopener">Обсудить проект</a>
         <a href="#gallery" class="hero-cta hero-cta-secondary">Смотреть работы</a>
       </div>
     </div>
@@ -1774,7 +1810,7 @@
           <li>Оформление в едином визуальном стиле проекта</li>
 </ul>
       </details>
-      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta" target="_blank" rel="noopener" aria-label="Обсудить тариф «Монтаж под ключ» в Telegram">Обсудить в Telegram</a>
+      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta" data-analytics-contact="pricing" target="_blank" rel="noopener" aria-label="Обсудить тариф «Монтаж под ключ» в Telegram">Обсудить в Telegram</a>
     </div>
 
     <div class="pricing-card featured"
@@ -1800,7 +1836,7 @@
           <li>Адаптация под Reels, Shorts и TikTok</li>
 </ul>
       </details>
-      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9%20%2B%20%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta accent" target="_blank" rel="noopener" aria-label="Обсудить тариф «Сценарий + Монтаж» в Telegram">Обсудить в Telegram</a>
+      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9%20%2B%20%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta accent" data-analytics-contact="pricing" target="_blank" rel="noopener" aria-label="Обсудить тариф «Сценарий + Монтаж» в Telegram">Обсудить в Telegram</a>
     </div>
 
     <div class="pricing-card"
@@ -1826,7 +1862,7 @@
           <li>Выкладка и оформление роликов в соцсетях по графику</li>
 </ul>
       </details>
-      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%92%D0%B8%D0%B4%D0%B5%D0%BE-%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta" target="_blank" rel="noopener" aria-label="Обсудить тариф «Видео-партнёр» в Telegram">Обсудить в Telegram</a>
+      <a href="https://t.me/Kiruxa_ae?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%92%D0%B8%D0%B4%D0%B5%D0%BE-%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." class="plan-cta" data-analytics-contact="pricing" target="_blank" rel="noopener" aria-label="Обсудить тариф «Видео-партнёр» в Telegram">Обсудить в Telegram</a>
     </div>
 
   </div>
@@ -1845,7 +1881,7 @@
     <h2>Давай работать</h2>
     <p class="section-intro">Напиши, какой ролик нужен и к какому сроку. Отвечу в течение дня.</p>
     <div class="contact-links">
-      <a href="https://t.me/Kiruxa_ae" class="contact-link" target="_blank">
+      <a href="https://t.me/Kiruxa_ae" class="contact-link" data-analytics-contact="telegram" target="_blank">
         <span class="contact-link-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M21 5L2 12.5l7 1M21 5l-2.5 15L9 13.5M21 5L9 13.5m0 0v5.5l3.5-3"/>
@@ -1853,7 +1889,7 @@
         </span>
         Telegram
       </a>
-      <a href="https://instagram.com/kiruxa_ae" class="contact-link" target="_blank">
+      <a href="https://instagram.com/kiruxa_ae" class="contact-link" data-analytics-contact="instagram" target="_blank">
         <span class="contact-link-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
@@ -1861,7 +1897,7 @@
         </span>
         Instagram
       </a>
-      <a href="mailto:kiruxabro3103@yandex.ru" class="contact-link">
+      <a href="mailto:kiruxabro3103@yandex.ru" class="contact-link" data-analytics-contact="email">
         <span class="contact-link-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 8 10-8"/>
@@ -1880,8 +1916,18 @@
   <div class="footer-inner">
     <p>© 2026 Кирилл. Все права защищены.</p>
     <p>Видео-партнёр и креативный монтаж для авторов и брендов</p>
+    <button id="analytics-preferences" type="button" aria-controls="analytics-notice" hidden>Настройки статистики</button>
   </div>
 </footer>
+
+<aside class="analytics-notice" id="analytics-notice" aria-labelledby="analytics-title" hidden>
+  <strong id="analytics-title">Статистика сайта</strong>
+  <p>С твоего разрешения считаю визиты, источники переходов и нажатия. Для подсчёта использую случайный номер вкладки. Выбор сохраняется в браузере.</p>
+  <div class="analytics-choice">
+    <button type="button" data-allow-analytics>Разрешить аналитику</button>
+    <button type="button" data-decline-analytics>Без аналитики</button>
+  </div>
+</aside>
 
 <script>
   const heroStage = document.getElementById('heroStage');
@@ -2299,7 +2345,10 @@
 
       const openedFromPoster = link === cyberzonePoster;
       cyberzonePoster.hidden = true;
-      if (!cyberzonePlayer.isConnected) cyberzoneVideo.append(cyberzonePlayer);
+      if (!cyberzonePlayer.isConnected) {
+        cyberzoneVideo.append(cyberzonePlayer);
+        window.portfolioAnalytics?.video(url.pathname.split('/').pop());
+      }
       cyberzoneWatchLink.href = link.href;
       cyberzoneWatchLink.hidden = false;
       cyberzoneMoments.forEach(moment => {
@@ -2329,6 +2378,7 @@
     inner.style.maxWidth = isHorizontal ? 'min(960px, 94vw)' : 'min(440px, 92vw)';
     modal.innerHTML = `<iframe title="Видео из портфолио" src="${embedUrl}" allowfullscreen allow="autoplay"></iframe>`;
     const videoId = new URL(embedUrl).pathname.split('/').pop();
+    window.portfolioAnalytics?.video(videoId);
     modalWatchLink.href = `https://www.youtube.com/watch?v=${videoId}`;
     modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -2406,5 +2456,6 @@
 
   document.querySelectorAll('.stat-num[data-target]').forEach(el => statsObserver.observe(el));
 </script>
+<script defer src="analytics/collector.js" data-endpoint="https://portfolio-analytics.kiruxabro3103.workers.dev/collect"></script>
 </body>
 </html>
